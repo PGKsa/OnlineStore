@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace OnlineStore
 {
-    public partial class Register : Form
+    public partial class LoginPage : UserControl
     {
-        public Register()
+        public LoginPage()
         {
             InitializeComponent();
         }
