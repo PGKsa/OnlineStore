@@ -1,6 +1,6 @@
 ﻿namespace OnlineStore
 {
-    partial class Form1
+    partial class SellerCatalog
     {
         /// <summary>
         /// Required designer variable.
@@ -52,7 +52,7 @@
             // button6
             // 
             button6.BackgroundImageLayout = ImageLayout.Center;
-            button6.Location = new Point(178, 34);
+            button6.Location = new Point(178, 38);
             button6.Name = "button6";
             button6.Size = new Size(75, 23);
             button6.TabIndex = 18;
@@ -62,7 +62,7 @@
             // button5
             // 
             button5.BackgroundImageLayout = ImageLayout.Center;
-            button5.Location = new Point(178, 5);
+            button5.Location = new Point(178, 9);
             button5.Name = "button5";
             button5.Size = new Size(75, 23);
             button5.TabIndex = 17;
@@ -227,7 +227,7 @@
             button10.Text = "Edit";
             button10.UseVisualStyleBackColor = true;
             // 
-            // Form1
+            // SellerCatalog
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -251,7 +251,7 @@
             Controls.Add(button6);
             Controls.Add(button5);
             Controls.Add(label2);
-            Name = "Form1";
+            Name = "SellerCatalog";
             Text = "Form1";
             ResumeLayout(false);
             PerformLayout();
