@@ -1,6 +1,6 @@
 ﻿namespace OnlineStore
 {
-    partial class RegisterPage
+    partial class Register
     {
         /// <summary> 
         /// Required designer variable.
@@ -36,17 +36,19 @@
             label4 = new Label();
             textBox3 = new TextBox();
             textBox4 = new TextBox();
+            ErrorMessage = new Label();
             SuspendLayout();
             // 
             // linkLabel2
             // 
             linkLabel2.AutoSize = true;
-            linkLabel2.Location = new Point(30, 164);
+            linkLabel2.Location = new Point(35, 164);
             linkLabel2.Name = "linkLabel2";
             linkLabel2.Size = new Size(142, 15);
             linkLabel2.TabIndex = 31;
             linkLabel2.TabStop = true;
             linkLabel2.Text = "Already have an account?";
+            linkLabel2.LinkClicked += linkLabel2_LinkClicked;
             // 
             // label5
             // 
@@ -107,10 +109,20 @@
             textBox4.Size = new Size(204, 23);
             textBox4.TabIndex = 24;
             // 
-            // RegisterPage
+            // ErrorMessage
+            // 
+            ErrorMessage.Location = new Point(3, 179);
+            ErrorMessage.Name = "ErrorMessage";
+            ErrorMessage.Size = new Size(200, 16);
+            ErrorMessage.TabIndex = 32;
+            ErrorMessage.Text = "Error Message";
+            ErrorMessage.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // Register
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(ErrorMessage);
             Controls.Add(linkLabel2);
             Controls.Add(label5);
             Controls.Add(textBox5);
@@ -119,7 +131,7 @@
             Controls.Add(label4);
             Controls.Add(textBox3);
             Controls.Add(textBox4);
-            Name = "RegisterPage";
+            Name = "Register";
             Size = new Size(211, 197);
             ResumeLayout(false);
             PerformLayout();
@@ -135,5 +147,6 @@
         private Label label4;
         private TextBox textBox3;
         private TextBox textBox4;
+        private Label ErrorMessage;
     }
 }

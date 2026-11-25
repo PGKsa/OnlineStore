@@ -8,11 +8,15 @@ using System.Windows.Forms;
 
 namespace OnlineStore
 {
-    public partial class ItemDisplay : UserControl
+    public partial class Login : UserControl
     {
-        public ItemDisplay()
+        public Login()
         {
             InitializeComponent();
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
         }
     }
 }

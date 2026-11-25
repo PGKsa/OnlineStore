@@ -1,6 +1,6 @@
 ﻿namespace OnlineStore
 {
-    partial class LoginPage
+    partial class Login
     {
         /// <summary> 
         /// Required designer variable.
@@ -34,6 +34,7 @@
             textBox2 = new TextBox();
             textBox1 = new TextBox();
             button1 = new Button();
+            ErrorMessage = new Label();
             SuspendLayout();
             // 
             // linkLabel1
@@ -45,6 +46,7 @@
             linkLabel1.TabIndex = 20;
             linkLabel1.TabStop = true;
             linkLabel1.Text = "new account?";
+            linkLabel1.LinkClicked += linkLabel1_LinkClicked;
             // 
             // label2
             // 
@@ -88,18 +90,28 @@
             button1.Text = "Login";
             button1.UseVisualStyleBackColor = true;
             // 
-            // LoginPage
+            // ErrorMessage
+            // 
+            ErrorMessage.Location = new Point(3, 134);
+            ErrorMessage.Name = "ErrorMessage";
+            ErrorMessage.Size = new Size(200, 16);
+            ErrorMessage.TabIndex = 21;
+            ErrorMessage.Text = "Error Message";
+            ErrorMessage.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // Login
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(ErrorMessage);
             Controls.Add(linkLabel1);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(textBox2);
             Controls.Add(textBox1);
             Controls.Add(button1);
-            Name = "LoginPage";
-            Size = new Size(207, 150);
+            Name = "Login";
+            Size = new Size(207, 156);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -112,5 +124,6 @@
         private TextBox textBox2;
         private TextBox textBox1;
         private Button button1;
+        private Label ErrorMessage;
     }
 }
