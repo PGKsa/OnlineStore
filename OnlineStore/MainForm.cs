@@ -13,16 +13,8 @@ namespace OnlineStore
         public MainForm()
         {
             InitializeComponent();
-        }
-
-        private void registerPage1_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
+            Register screen = new Register(); screen.Dock = DockStyle.Fill; this.Controls.Add(screen);
         }
     }
 }
+        
