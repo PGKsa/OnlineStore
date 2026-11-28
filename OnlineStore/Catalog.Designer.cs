@@ -29,11 +29,11 @@
         private void InitializeComponent()
         {
             label2 = new Label();
-            this.purchaseButton = new Button();
+            purchaseButton = new Button();
             catalogListBox = new ListBox();
             cartListBox = new ListBox();
-            this.addProductButton = new Button();
-            this.removeProductButton = new Button();
+            addProductButton = new Button();
+            removeProductButton = new Button();
             clearCartButton = new Button();
             label1 = new Label();
             label3 = new Label();
@@ -59,12 +59,12 @@
             // 
             // purchaseButton
             // 
-            this.purchaseButton.Location = new Point(10, 413);
-            this.purchaseButton.Name = "purchaseButton";
-            this.purchaseButton.Size = new Size(112, 23);
-            this.purchaseButton.TabIndex = 17;
-            this.purchaseButton.Text = "Purchase";
-            this.purchaseButton.UseVisualStyleBackColor = true;
+            purchaseButton.Location = new Point(10, 413);
+            purchaseButton.Name = "purchaseButton";
+            purchaseButton.Size = new Size(112, 23);
+            purchaseButton.TabIndex = 17;
+            purchaseButton.Text = "Purchase";
+            purchaseButton.UseVisualStyleBackColor = true;
             // 
             // catalogListBox
             // 
@@ -84,25 +84,25 @@
             // 
             // addProductButton
             // 
-            this.addProductButton.Location = new Point(10, 145);
-            this.addProductButton.Name = "addProductButton";
-            this.addProductButton.Size = new Size(112, 23);
-            this.addProductButton.TabIndex = 20;
-            this.addProductButton.Text = "Add product";
-            this.addProductButton.UseVisualStyleBackColor = true;
+            addProductButton.Location = new Point(10, 143);
+            addProductButton.Name = "addProductButton";
+            addProductButton.Size = new Size(112, 23);
+            addProductButton.TabIndex = 20;
+            addProductButton.Text = "Add product";
+            addProductButton.UseVisualStyleBackColor = true;
             // 
             // removeProductButton
             // 
-            this.removeProductButton.Location = new Point(10, 226);
-            this.removeProductButton.Name = "removeProductButton";
-            this.removeProductButton.Size = new Size(112, 23);
-            this.removeProductButton.TabIndex = 21;
-            this.removeProductButton.Text = "remove product";
-            this.removeProductButton.UseVisualStyleBackColor = true;
+            removeProductButton.Location = new Point(10, 226);
+            removeProductButton.Name = "removeProductButton";
+            removeProductButton.Size = new Size(112, 23);
+            removeProductButton.TabIndex = 21;
+            removeProductButton.Text = "remove product";
+            removeProductButton.UseVisualStyleBackColor = true;
             // 
             // clearCartButton
             // 
-            clearCartButton.Location = new Point(10, 287);
+            clearCartButton.Location = new Point(10, 279);
             clearCartButton.Name = "clearCartButton";
             clearCartButton.Size = new Size(112, 23);
             clearCartButton.TabIndex = 22;
@@ -164,7 +164,7 @@
             // 
             // addQuantityTextBox
             // 
-            addQuantityTextBox.Location = new Point(10, 116);
+            addQuantityTextBox.Location = new Point(10, 114);
             addQuantityTextBox.Name = "addQuantityTextBox";
             addQuantityTextBox.Size = new Size(112, 23);
             addQuantityTextBox.TabIndex = 31;
@@ -172,7 +172,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(10, 98);
+            label6.Location = new Point(10, 96);
             label6.Name = "label6";
             label6.Size = new Size(53, 15);
             label6.TabIndex = 30;
@@ -210,11 +210,11 @@
             Controls.Add(label3);
             Controls.Add(label1);
             Controls.Add(clearCartButton);
-            Controls.Add(this.removeProductButton);
-            Controls.Add(this.addProductButton);
+            Controls.Add(removeProductButton);
+            Controls.Add(addProductButton);
             Controls.Add(cartListBox);
             Controls.Add(catalogListBox);
-            Controls.Add(this.purchaseButton);
+            Controls.Add(purchaseButton);
             Controls.Add(label2);
             Name = "Catalog";
             Text = "Catalog";
@@ -223,22 +223,26 @@
         }
 
         #endregion
+        private Label label1;
         private Label label2;
+        private Label label3;
+        private Label label4;
+        private Label label5;
+        private Label label6;
+        private Label label7;
+
+        private Button addProductButton;
+        private Button removeProductButton;
+        private Button clearCartButton;
         private Button purchaseButton;
+
         private ListBox catalogListBox;
         private ListBox cartListBox;
-        private Button removeProductButton;
-        private Button addProductButton;
-        private Button clearCartButton;
-        private Label label1;
-        private Label label3;
-        private Label totalAmount;
-        private Label label5;
-        private Label label4;
-        private TextBox addQuantityTextBox;
+
         private TextBox addProductIdTextBox;
-        private Label label6;
+        private TextBox addQuantityTextBox;
         private TextBox removeProductTextBox;
-        private Label label7;
+
+        private Label totalAmount;
     }
 }
