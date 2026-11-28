@@ -23,3 +23,11 @@ CREATE TABLE CartItems (
   BookId INT NOT NULL REFERENCES Books(BookId),
   Quantity INT NOT NULL DEFAULT 1
 );
+
+
+INSERT INTO Books (Title, Price, SellerId) VALUES (N'Book 1', 45.00, 1);
+INSERT INTO Books (Title, Price, SellerId) VALUES
+(N'C# Programming', 55.00, 1),
+(N'SQL Databases', 60.00, 1),
+(N'Windows Forms Guide', 70.50, 1),
+(N'Clean Code', 85.00, 1);

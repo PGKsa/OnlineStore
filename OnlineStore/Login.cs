@@ -62,17 +62,28 @@ namespace OnlineStore
                 {
                     string role = roleObj.ToString();
                     MessageBox.Show("تم تسجيل الدخول بنجاح!");
-
                     if (role == "Seller")
-                        new SellerCatalog().Show();
+                    {
+                        this.Hide(); // 1. اخفِ نافذة الدخول
+                        SellerCatalog f2 = new SellerCatalog(); // 2. جهّز النافذة الثانية
+                        f2.FormClosed += (s, args) => Application.Exit(); // 3. أغلق البرنامج إذا قفل المستخدم النافذة من X
+                        f2.Show(); // 4. افتح النافذة الثانية
+                    }
                     else
-                        new Catalog().Show();
+                    {
+                        this.Hide(); // 1. اخفِ نافذة الدخول
+                        Catalog f2 = new Catalog(); // 2. جهّز النافذة الثانية
+                        f2.FormClosed += (s, args) => Application.Exit(); // 3. أغلق البرنامج إذا قفل المستخدم النافذة من X
+                        f2.Show(); // 4. افتح النافذة الثانية
+                    }
 
-                    this.Close();
+
+
                 }
                 else
+                {
                     MessageBox.Show("البريد الإلكتروني أو كلمة المرور غير صحيحة");
-
+                }
             }
 
             catch (Exception ex)

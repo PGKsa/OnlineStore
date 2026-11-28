@@ -97,7 +97,7 @@ namespace OnlineStore
                     }
 
                     string fullName = email.Split('@')[0];
-                    string query = @"INSERT INTO 
+                    string query = @"INSERT INTO Users
                     (FullName, Email, PasswordHash, Role)
                     VALUES (@name, @email, @pass, 'Buyer')";
 
