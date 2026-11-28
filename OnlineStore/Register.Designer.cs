@@ -37,6 +37,7 @@
             cutomerRadioButton = new RadioButton();
             sellerRadioButton = new RadioButton();
             confirmPasswordTextBox = new TextBox();
+            linkLabel1 = new LinkLabel();
             SuspendLayout();
             // 
             // passwordTextLable
@@ -123,11 +124,23 @@
             confirmPasswordTextBox.TabIndex = 16;
             confirmPasswordTextBox.TextChanged += textBox_TextChanged;
             // 
+            // linkLabel1
+            // 
+            linkLabel1.AutoSize = true;
+            linkLabel1.Location = new Point(93, 214);
+            linkLabel1.Name = "linkLabel1";
+            linkLabel1.Size = new Size(89, 15);
+            linkLabel1.TabIndex = 17;
+            linkLabel1.TabStop = true;
+            linkLabel1.Text = "Trying to login?";
+            linkLabel1.LinkClicked += linkLabel1_LinkClicked;
+            // 
             // Register
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(219, 247);
+            Controls.Add(linkLabel1);
             Controls.Add(confirmPasswordTextBox);
             Controls.Add(sellerRadioButton);
             Controls.Add(cutomerRadioButton);
@@ -154,5 +167,6 @@
         private RadioButton cutomerRadioButton;
         private RadioButton sellerRadioButton;
         private TextBox confirmPasswordTextBox;
+        private LinkLabel linkLabel1;
     }
 }

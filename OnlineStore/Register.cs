@@ -41,5 +41,11 @@ namespace OnlineStore
 
             //todo : register user and add it to the database.
         }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            this.Close();
+            new Login().Show();
+        }
     }
 }
