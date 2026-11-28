@@ -7,7 +7,7 @@ namespace OnlineStore
     internal class Seller : Acount
     {
         List<Product> SellerProducts { get; set; }
-        public Seller() : base(0, string.Empty, string.Empty, string.Empty)
+        public Seller() : base(0, string.Empty, string.Empty)
         {
             this.SellerProducts = new List<Product>();
         }

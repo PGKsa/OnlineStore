@@ -8,15 +8,12 @@ namespace OnlineStore
     {
         private int accountId { get; }
         private string AccountEmail { get; }
-        private string AccountHashedPassword { get; }
-        private string AccountSalt { get; }
-
-        public Acount(int accountId, string accountEmail, string accountHashedPassword, string accountSalt)
+        private string AccountPassword{ get; }
+        public Acount(int accountId, string accountEmail, string accountPassword)
         {
             this.accountId = accountId;
             this.AccountEmail = accountEmail;
-            this.AccountHashedPassword = accountHashedPassword;
-            this.AccountSalt = accountSalt;
+            this.AccountPassword = accountPassword;
         }
     }
 }

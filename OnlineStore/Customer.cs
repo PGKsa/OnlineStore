@@ -8,7 +8,7 @@ namespace OnlineStore
     {
         List<Product> CustomerCart { get; set; }
         
-        public Customer() : base(0, string.Empty, string.Empty, string.Empty)
+        public Customer() : base(0, string.Empty, string.Empty)
         {
             this.CustomerCart = new List<Product>();
         }

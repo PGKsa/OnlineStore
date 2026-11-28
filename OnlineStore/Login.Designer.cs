@@ -45,6 +45,7 @@
             loginButton.TabIndex = 0;
             loginButton.Text = "Login";
             loginButton.UseVisualStyleBackColor = true;
+            loginButton.Click += loginButton_Click;
             // 
             // emailTextBox
             // 
@@ -52,7 +53,7 @@
             emailTextBox.Name = "emailTextBox";
             emailTextBox.Size = new Size(180, 23);
             emailTextBox.TabIndex = 1;
-            emailTextBox.TextChanged += this.textBox_TextChanged;
+            emailTextBox.TextChanged += textBox_TextChanged;
             // 
             // emailTextLable
             // 
@@ -81,7 +82,7 @@
             registerLink.TabIndex = 5;
             registerLink.TabStop = true;
             registerLink.Text = "new account?";
-            registerLink.LinkClicked += this.registerLink_LinkClicked;
+            registerLink.LinkClicked += registerLink_LinkClicked;
             // 
             // passwordTextBox
             // 
@@ -89,7 +90,7 @@
             passwordTextBox.Name = "passwordTextBox";
             passwordTextBox.Size = new Size(180, 23);
             passwordTextBox.TabIndex = 2;
-            passwordTextBox.TextChanged += this.textBox_TextChanged;
+            passwordTextBox.TextChanged += textBox_TextChanged;
             // 
             // Login
             // 
