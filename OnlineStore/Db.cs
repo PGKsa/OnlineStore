@@ -4,9 +4,9 @@ namespace OnlineStore
 {
     public static class Db
 {
-    public const string ConnectionString =
-  @"Server=(localdb)\projectModels;Database=BookStoreDB;Integrated Security=true;TrustServerCertificate=true;";
-    public static SqlConnection GetConnection()
+        public const string ConnectionString =
+          @"Server=(localdb)\MSSQLLocalDB;Database=BookStoreDB;Integrated Security=true;TrustServerCertificate=true;";
+        public static SqlConnection GetConnection()
     {
         return new SqlConnection(ConnectionString);
     }
