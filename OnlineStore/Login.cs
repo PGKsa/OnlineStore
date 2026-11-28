@@ -8,15 +8,29 @@ using System.Windows.Forms;
 
 namespace OnlineStore
 {
-    public partial class Login : UserControl
+    public partial class Login : Form
     {
         public Login()
         {
             InitializeComponent();
         }
 
-        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        private void textBox_TextChanged(object sender, EventArgs e)
         {
+            if (!string.IsNullOrEmpty(emailTextBox.Text) && !string.IsNullOrEmpty(passwordTextBox.Text))
+            {
+                loginButton.Enabled = true;
+            }
+            else
+            {
+                loginButton.Enabled = false;
+            }
+        }
+
+        private void registerLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            this.Close();
+            new Register().Show();
         }
     }
 }

@@ -2,12 +2,12 @@
 {
     partial class Login
     {
-        /// <summary> 
+        /// <summary>
         /// Required designer variable.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary> 
+        /// <summary>
         /// Clean up any resources being used.
         /// </summary>
         /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
@@ -20,110 +20,102 @@
             base.Dispose(disposing);
         }
 
-        #region Component Designer generated code
+        #region Windows Form Designer generated code
 
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
+        /// <summary>
+        /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent()
         {
-            linkLabel1 = new LinkLabel();
-            label2 = new Label();
-            label1 = new Label();
-            textBox2 = new TextBox();
-            textBox1 = new TextBox();
-            button1 = new Button();
-            ErrorMessage = new Label();
+            loginButton = new Button();
+            emailTextBox = new TextBox();
+            emailTextLable = new Label();
+            passwordTextLable = new Label();
+            registerLink = new LinkLabel();
+            passwordTextBox = new TextBox();
             SuspendLayout();
             // 
-            // linkLabel1
+            // loginButton
             // 
-            linkLabel1.AutoSize = true;
-            linkLabel1.Location = new Point(58, 119);
-            linkLabel1.Name = "linkLabel1";
-            linkLabel1.Size = new Size(80, 15);
-            linkLabel1.TabIndex = 20;
-            linkLabel1.TabStop = true;
-            linkLabel1.Text = "new account?";
-            linkLabel1.LinkClicked += linkLabel1_LinkClicked;
+            loginButton.Enabled = false;
+            loginButton.Location = new Point(12, 109);
+            loginButton.Name = "loginButton";
+            loginButton.Size = new Size(75, 23);
+            loginButton.TabIndex = 0;
+            loginButton.Text = "Login";
+            loginButton.UseVisualStyleBackColor = true;
             // 
-            // label2
+            // emailTextBox
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(3, 47);
-            label2.Name = "label2";
-            label2.Size = new Size(57, 15);
-            label2.TabIndex = 19;
-            label2.Text = "Password";
+            emailTextBox.Location = new Point(12, 28);
+            emailTextBox.Name = "emailTextBox";
+            emailTextBox.Size = new Size(180, 23);
+            emailTextBox.TabIndex = 1;
+            emailTextBox.TextChanged += this.textBox_TextChanged;
             // 
-            // label1
+            // emailTextLable
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(3, 3);
-            label1.Name = "label1";
-            label1.Size = new Size(36, 15);
-            label1.TabIndex = 18;
-            label1.Text = "Email";
+            emailTextLable.AutoSize = true;
+            emailTextLable.Location = new Point(12, 10);
+            emailTextLable.Name = "emailTextLable";
+            emailTextLable.Size = new Size(36, 15);
+            emailTextLable.TabIndex = 3;
+            emailTextLable.Text = "Email";
             // 
-            // textBox2
+            // passwordTextLable
             // 
-            textBox2.Location = new Point(3, 64);
-            textBox2.Name = "textBox2";
-            textBox2.PasswordChar = '*';
-            textBox2.Size = new Size(200, 23);
-            textBox2.TabIndex = 17;
+            passwordTextLable.AutoSize = true;
+            passwordTextLable.Location = new Point(12, 62);
+            passwordTextLable.Name = "passwordTextLable";
+            passwordTextLable.Size = new Size(57, 15);
+            passwordTextLable.TabIndex = 4;
+            passwordTextLable.Text = "Password";
             // 
-            // textBox1
+            // registerLink
             // 
-            textBox1.Location = new Point(3, 21);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(200, 23);
-            textBox1.TabIndex = 16;
+            registerLink.AutoSize = true;
+            registerLink.Location = new Point(93, 113);
+            registerLink.Name = "registerLink";
+            registerLink.Size = new Size(80, 15);
+            registerLink.TabIndex = 5;
+            registerLink.TabStop = true;
+            registerLink.Text = "new account?";
+            registerLink.LinkClicked += this.registerLink_LinkClicked;
             // 
-            // button1
+            // passwordTextBox
             // 
-            button1.Location = new Point(58, 93);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 15;
-            button1.Text = "Login";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // ErrorMessage
-            // 
-            ErrorMessage.Location = new Point(3, 134);
-            ErrorMessage.Name = "ErrorMessage";
-            ErrorMessage.Size = new Size(200, 16);
-            ErrorMessage.TabIndex = 21;
-            ErrorMessage.Text = "Error Message";
-            ErrorMessage.TextAlign = ContentAlignment.TopCenter;
+            passwordTextBox.Location = new Point(12, 80);
+            passwordTextBox.Name = "passwordTextBox";
+            passwordTextBox.Size = new Size(180, 23);
+            passwordTextBox.TabIndex = 2;
+            passwordTextBox.TextChanged += this.textBox_TextChanged;
             // 
             // Login
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(ErrorMessage);
-            Controls.Add(linkLabel1);
-            Controls.Add(label2);
-            Controls.Add(label1);
-            Controls.Add(textBox2);
-            Controls.Add(textBox1);
-            Controls.Add(button1);
+            ClientSize = new Size(208, 140);
+            Controls.Add(registerLink);
+            Controls.Add(passwordTextLable);
+            Controls.Add(emailTextLable);
+            Controls.Add(passwordTextBox);
+            Controls.Add(emailTextBox);
+            Controls.Add(loginButton);
             Name = "Login";
-            Size = new Size(207, 156);
+            Text = "Login";
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private LinkLabel linkLabel1;
-        private Label label2;
-        private Label label1;
+        private Button loginButton;
+        private TextBox emailTextBox;
+        private Label emailTextLable;
+        private Label passwordTextLable;
+        private LinkLabel registerLink;
+        private TextBox passwordTextBox;
         private TextBox textBox2;
-        private TextBox textBox1;
-        private Button button1;
-        private Label ErrorMessage;
     }
 }
