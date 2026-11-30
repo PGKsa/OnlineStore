@@ -25,6 +25,10 @@ CREATE TABLE CartItems (
 );
 
 
+INSERT INTO Users (FullName, Email, PasswordHash, Role)
+VALUES (N'Ahmed', 'seller@test.com', '123456', 'Seller');
+
+
 INSERT INTO Books (Title, Price, SellerId) VALUES (N'Book 1', 45.00, 1);
 INSERT INTO Books (Title, Price, SellerId) VALUES
 (N'C# Programming', 55.00, 1),
