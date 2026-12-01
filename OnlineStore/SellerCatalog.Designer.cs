@@ -207,7 +207,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(914, 600);
+            ClientSize = new Size(1344, 628);
             Controls.Add(updateProductButton);
             Controls.Add(productQuantityTextBox);
             Controls.Add(label7);

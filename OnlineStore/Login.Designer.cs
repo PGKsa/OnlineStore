@@ -39,9 +39,10 @@
             // loginButton
             // 
             loginButton.Enabled = false;
-            loginButton.Location = new Point(12, 109);
+            loginButton.Location = new Point(521, 304);
+            loginButton.Margin = new Padding(3, 4, 3, 4);
             loginButton.Name = "loginButton";
-            loginButton.Size = new Size(75, 23);
+            loginButton.Size = new Size(86, 31);
             loginButton.TabIndex = 0;
             loginButton.Text = "Login";
             loginButton.UseVisualStyleBackColor = true;
@@ -49,36 +50,37 @@
             // 
             // emailTextBox
             // 
-            emailTextBox.Location = new Point(12, 28);
+            emailTextBox.Location = new Point(495, 174);
+            emailTextBox.Margin = new Padding(3, 4, 3, 4);
             emailTextBox.Name = "emailTextBox";
-            emailTextBox.Size = new Size(180, 23);
+            emailTextBox.Size = new Size(205, 27);
             emailTextBox.TabIndex = 1;
             emailTextBox.TextChanged += textBox_TextChanged;
             // 
             // emailTextLable
             // 
             emailTextLable.AutoSize = true;
-            emailTextLable.Location = new Point(12, 10);
+            emailTextLable.Location = new Point(561, 150);
             emailTextLable.Name = "emailTextLable";
-            emailTextLable.Size = new Size(36, 15);
+            emailTextLable.Size = new Size(46, 20);
             emailTextLable.TabIndex = 3;
             emailTextLable.Text = "Email";
             // 
             // passwordTextLable
             // 
             passwordTextLable.AutoSize = true;
-            passwordTextLable.Location = new Point(12, 62);
+            passwordTextLable.Location = new Point(561, 224);
             passwordTextLable.Name = "passwordTextLable";
-            passwordTextLable.Size = new Size(57, 15);
+            passwordTextLable.Size = new Size(70, 20);
             passwordTextLable.TabIndex = 4;
             passwordTextLable.Text = "Password";
             // 
             // registerLink
             // 
             registerLink.AutoSize = true;
-            registerLink.Location = new Point(93, 113);
+            registerLink.Location = new Point(613, 309);
             registerLink.Name = "registerLink";
-            registerLink.Size = new Size(80, 15);
+            registerLink.Size = new Size(99, 20);
             registerLink.TabIndex = 5;
             registerLink.TabStop = true;
             registerLink.Text = "new account?";
@@ -86,23 +88,25 @@
             // 
             // passwordTextBox
             // 
-            passwordTextBox.Location = new Point(12, 80);
+            passwordTextBox.Location = new Point(495, 248);
+            passwordTextBox.Margin = new Padding(3, 4, 3, 4);
             passwordTextBox.Name = "passwordTextBox";
-            passwordTextBox.Size = new Size(180, 23);
+            passwordTextBox.Size = new Size(205, 27);
             passwordTextBox.TabIndex = 2;
             passwordTextBox.TextChanged += textBox_TextChanged;
             // 
             // Login
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(208, 140);
+            ClientSize = new Size(1249, 617);
             Controls.Add(registerLink);
             Controls.Add(passwordTextLable);
             Controls.Add(emailTextLable);
             Controls.Add(passwordTextBox);
             Controls.Add(emailTextBox);
             Controls.Add(loginButton);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "Login";
             Text = "Login";
             ResumeLayout(false);
