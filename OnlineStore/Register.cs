@@ -7,6 +7,7 @@ namespace OnlineStore
         public Register()
         {
             InitializeComponent();
+            loginLink.TabStop = false;
         }
 
         private void textBox_TextChanged(object sender, EventArgs e)
@@ -139,6 +140,11 @@ namespace OnlineStore
         private void radioButtons_CheckedChanged(object sender, EventArgs e)
         {
             registerButton.Enabled = canRegister();
+        }
+
+        private void Register_Load(object sender, EventArgs e)
+        {
+
         }
     }
 
