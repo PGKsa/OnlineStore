@@ -30,7 +30,7 @@ namespace OnlineStore
                 {
                     while (reader.Read())
                     {
-                        string item = $"{reader["BookId"]} - {reader["Title"]} - {reader["Price"]}$";
+                        string item = $"{reader["BookId"]} - {reader["Title"]} - ${reader["Price"]}";
                         catalogListBox.Items.Add(item);
                     }
                 }
@@ -62,7 +62,7 @@ namespace OnlineStore
                             decimal subTotal = price * qty;
 
                             // إضافة الكتاب لقائمة السلة
-                            cartListBox.Items.Add($"{bookId} | {title} | Qty: {qty} | {subTotal}$");
+                            cartListBox.Items.Add($"{bookId} | {title} | Qty: {qty} | ${subTotal}");
 
                             // تحديث المجموع الكلي (استبدل totalLabel باسم عنصر النص 100.68$ في تصميمك)
                             UpdateTotal(subTotal);
@@ -84,7 +84,7 @@ namespace OnlineStore
         {
             currentTotal += amount;
             // استبدل labelTotal باسم العنصر الذي يعرض 100.68$ في تصميمك
-            totalAmount.Text = currentTotal + "$";
+            totalAmount.Text = $"${currentTotal}";
         }
 
         private void removeProductButton_Click(object sender, EventArgs e)
@@ -132,7 +132,7 @@ namespace OnlineStore
         {
             cartListBox.Items.Clear(); // مسح جميع العناصر من السلة
             currentTotal = 0; // تصفير العداد
-            totalAmount.Text = "0$"; // تحديث النص في الشاشة
+            totalAmount.Text = "$0"; // تحديث النص في الشاشة
 
         }
 
@@ -149,6 +149,26 @@ namespace OnlineStore
             f3.FormClosed += (s, args) => Application.Exit(); // إغلاق البرنامج عند قفلها
             f3.Show();
 
+
+        }
+
+        private void Catalog_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void removeProductTextBox_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
 
         }
     }
