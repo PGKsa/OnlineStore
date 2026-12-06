@@ -70,17 +70,17 @@
             catalogListBox.Location = new Point(750, 134);
             catalogListBox.Margin = new Padding(8, 10, 8, 10);
             catalogListBox.Name = "catalogListBox";
-            catalogListBox.Size = new Size(1070, 1252);
+            catalogListBox.Size = new Size(859, 1252);
             catalogListBox.TabIndex = 18;
             catalogListBox.TabStop = false;
             // 
             // cartListBox
             // 
             cartListBox.FormattingEnabled = true;
-            cartListBox.Location = new Point(1884, 134);
+            cartListBox.Location = new Point(1662, 134);
             cartListBox.Margin = new Padding(8, 10, 8, 10);
             cartListBox.Name = "cartListBox";
-            cartListBox.Size = new Size(562, 1252);
+            cartListBox.Size = new Size(784, 1252);
             cartListBox.TabIndex = 19;
             cartListBox.TabStop = false;
             // 
@@ -98,7 +98,7 @@
             // 
             // removeProductButton
             // 
-            removeProductButton.Location = new Point(17, 683);
+            removeProductButton.Location = new Point(17, 659);
             removeProductButton.Margin = new Padding(8, 10, 8, 10);
             removeProductButton.Name = "removeProductButton";
             removeProductButton.Size = new Size(677, 74);
@@ -122,12 +122,13 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 20F);
-            label1.Location = new Point(1980, 20);
+            label1.Location = new Point(1759, 20);
             label1.Margin = new Padding(8, 0, 8, 0);
             label1.Name = "label1";
             label1.Size = new Size(191, 106);
             label1.TabIndex = 24;
             label1.Text = "Cart";
+            label1.Click += label1_Click;
             // 
             // label3
             // 
@@ -202,16 +203,18 @@
             // 
             // removeProductTextBox
             // 
-            removeProductTextBox.Location = new Point(15, 608);
+            removeProductTextBox.Location = new Point(15, 584);
             removeProductTextBox.Margin = new Padding(8, 10, 8, 10);
             removeProductTextBox.Name = "removeProductTextBox";
+            removeProductTextBox.PlaceholderText = "Enter Product id";
             removeProductTextBox.Size = new Size(679, 55);
             removeProductTextBox.TabIndex = 3;
+            removeProductTextBox.TextChanged += removeProductTextBox_TextChanged;
             // 
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(15, 550);
+            label7.Location = new Point(15, 526);
             label7.Margin = new Padding(8, 0, 8, 0);
             label7.Name = "label7";
             label7.Size = new Size(288, 48);
@@ -233,12 +236,13 @@
             // pictureBoxCart
             // 
             pictureBoxCart.Image = Properties.Resources.CART2;
-            pictureBoxCart.Location = new Point(1884, 36);
+            pictureBoxCart.Location = new Point(1663, 36);
             pictureBoxCart.Name = "pictureBoxCart";
             pictureBoxCart.Size = new Size(85, 85);
             pictureBoxCart.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBoxCart.TabIndex = 35;
             pictureBoxCart.TabStop = false;
+            pictureBoxCart.Click += this.pictureBoxCart_Click;
             // 
             // picCatalog
             // 

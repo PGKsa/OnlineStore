@@ -252,7 +252,7 @@
             Controls.Add(productListBox);
             Margin = new Padding(9, 10, 9, 10);
             Name = "SellerCatalog";
-            Text = "Form1";
+            Text = "Seller Catalog";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ResumeLayout(false);
