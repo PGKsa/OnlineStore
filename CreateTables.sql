@@ -1,28 +1,43 @@
-﻿CREATE DATABASE BookStoreDB;
+﻿IF DB_ID(N'BookStoreDB') IS NULL
+BEGIN
+    CREATE DATABASE BookStoreDB;
+END
 GO
+
 USE BookStoreDB;
 GO
-CREATE TABLE Users IF NOT EXIST (
-  UserId INT IDENTITY PRIMARY KEY,
-  FullName NVARCHAR(100) NOT NULL,
-  Email NVARCHAR(100) UNIQUE NOT NULL,
-  Password NVARCHAR(200) NOT NULL,
-  Role NVARCHAR(10) NOT NULL  -- 'Buyer' أو 'Seller'
-);
 
-CREATE TABLE Books IF NOT EXIST (
-  BookId INT IDENTITY PRIMARY KEY,
-  Title NVARCHAR(150) NOT NULL,
-  Price DECIMAL(10,2) NOT NULL,
-  Quantity INT NOT NULL,
-  SellerId INT NOT NULL REFERENCES Users(UserId)
-);
+IF OBJECT_ID(N'dbo.Users', N'U') IS NULL
+BEGIN
+    CREATE TABLE Users (
+        UserId INT IDENTITY PRIMARY KEY,
+        FullName NVARCHAR(100) NOT NULL,
+        Email NVARCHAR(100) UNIQUE NOT NULL,
+        PasswordHash NVARCHAR(200) NOT NULL,
+        Role NVARCHAR(10) NOT NULL -- 'Buyer' or 'Seller'
+    );
+END
+GO
 
-CREATE TABLE CartItems IF NOT EXIST (
-  CartItemId INT IDENTITY PRIMARY KEY,
-  BuyerId INT NOT NULL REFERENCES Users(UserId),
-  BookId INT NOT NULL REFERENCES Books(BookId),
-  Quantity INT NOT NULL DEFAULT 1
-);
+IF OBJECT_ID(N'dbo.Books', N'U') IS NULL
+BEGIN
+    CREATE TABLE Books (
+        BookId INT IDENTITY PRIMARY KEY,
+        Title NVARCHAR(150) NOT NULL,
+        Price DECIMAL(10,2) NOT NULL,
+        Quantity INT NOT NULL,
+        SellerId INT NOT NULL REFERENCES Users(UserId)
+    );
+END
+GO
 
-OnlineStore/Book.cs
+IF OBJECT_ID(N'dbo.CartItems', N'U') IS NULL
+BEGIN
+    CREATE TABLE CartItems (
+        CartItemId INT IDENTITY PRIMARY KEY,
+        BuyerId INT NOT NULL REFERENCES Users(UserId),
+        BookId INT NOT NULL REFERENCES Books(BookId),
+        Quantity INT NOT NULL DEFAULT 1
+    );
+END
+GO

@@ -1,3 +1,6 @@
+USE BookStoreDB;
+GO
+
 INSERT INTO Users (FullName, Email, PasswordHash, Role)
 VALUES
   (N'Sara Al-Harbi', N'sara.seller@example.com', N'12345', N'Seller'),
@@ -17,3 +20,4 @@ VALUES
   (3, 1, 1),
   (3, 3, 2),
   (4, 2, 1);
+GO

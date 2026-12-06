@@ -1,10 +1,14 @@
-CREATE DATABASE BookStoreDB;
-GO
-USE BookStoreDB;
-GO
+IF DB_ID(N'BookStoreDB') IS NOT NULL
+BEGIN
+    USE BookStoreDB;
 
-DROP TABLE Users IF EXIST;
-DROP TABLE Books IF EXIST;
-DROP TABLE CartItems IF EXIST;
+    IF OBJECT_ID(N'dbo.CartItems', N'U') IS NOT NULL
+        DROP TABLE CartItems;
 
-OnlineStore/Book.cs
+    IF OBJECT_ID(N'dbo.Books', N'U') IS NOT NULL
+        DROP TABLE Books;
+
+    IF OBJECT_ID(N'dbo.Users', N'U') IS NOT NULL
+        DROP TABLE Users;
+END
+GO
