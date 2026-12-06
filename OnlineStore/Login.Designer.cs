@@ -44,10 +44,10 @@
             loginButton.BackColor = Color.FromArgb(250, 180, 80);
             loginButton.Enabled = false;
             loginButton.Font = new Font("Segoe UI", 11F);
-            loginButton.Location = new Point(289, 863);
-            loginButton.Margin = new Padding(9, 10, 9, 10);
+            loginButton.Location = new Point(116, 432);
+            loginButton.Margin = new Padding(4, 4, 4, 4);
             loginButton.Name = "loginButton";
-            loginButton.Size = new Size(210, 105);
+            loginButton.Size = new Size(84, 44);
             loginButton.TabIndex = 2;
             loginButton.Text = "Log in";
             loginButton.UseVisualStyleBackColor = false;
@@ -55,31 +55,31 @@
             // 
             // emailTextBox
             // 
-            emailTextBox.Location = new Point(132, 492);
-            emailTextBox.Margin = new Padding(9, 10, 9, 10);
+            emailTextBox.Location = new Point(53, 330);
+            emailTextBox.Margin = new Padding(4, 4, 4, 4);
             emailTextBox.Name = "emailTextBox";
             emailTextBox.PlaceholderText = "Enter your email";
-            emailTextBox.Size = new Size(525, 55);
+            emailTextBox.Size = new Size(212, 27);
             emailTextBox.TabIndex = 0;
             emailTextBox.TextChanged += textBox_TextChanged;
             // 
             // emailTextLable
             // 
             emailTextLable.AutoSize = true;
-            emailTextLable.Location = new Point(132, 434);
-            emailTextLable.Margin = new Padding(9, 0, 9, 0);
+            emailTextLable.Location = new Point(53, 289);
+            emailTextLable.Margin = new Padding(4, 0, 4, 0);
             emailTextLable.Name = "emailTextLable";
-            emailTextLable.Size = new Size(105, 48);
+            emailTextLable.Size = new Size(46, 20);
             emailTextLable.TabIndex = 4;
             emailTextLable.Text = "Email";
             // 
             // passwordTextLable
             // 
             passwordTextLable.AutoSize = true;
-            passwordTextLable.Location = new Point(132, 600);
-            passwordTextLable.Margin = new Padding(9, 0, 9, 0);
+            passwordTextLable.Location = new Point(53, 373);
+            passwordTextLable.Margin = new Padding(4, 0, 4, 0);
             passwordTextLable.Name = "passwordTextLable";
-            passwordTextLable.Size = new Size(168, 48);
+            passwordTextLable.Size = new Size(70, 20);
             passwordTextLable.TabIndex = 5;
             passwordTextLable.Text = "Password";
             // 
@@ -87,10 +87,10 @@
             // 
             registerLink.AutoSize = true;
             registerLink.LinkColor = Color.FromArgb(0, 120, 200);
-            registerLink.Location = new Point(260, 978);
-            registerLink.Margin = new Padding(9, 0, 9, 0);
+            registerLink.Location = new Point(116, 480);
+            registerLink.Margin = new Padding(4, 0, 4, 0);
             registerLink.Name = "registerLink";
-            registerLink.Size = new Size(269, 96);
+            registerLink.Size = new Size(113, 40);
             registerLink.TabIndex = 3;
             registerLink.TabStop = true;
             registerLink.Text = "A new account?\r\nSign up here";
@@ -99,11 +99,11 @@
             // 
             // passwordTextBox
             // 
-            passwordTextBox.Location = new Point(132, 658);
-            passwordTextBox.Margin = new Padding(9, 10, 9, 10);
+            passwordTextBox.Location = new Point(53, 397);
+            passwordTextBox.Margin = new Padding(4, 4, 4, 4);
             passwordTextBox.Name = "passwordTextBox";
             passwordTextBox.PlaceholderText = "Enter your password";
-            passwordTextBox.Size = new Size(525, 55);
+            passwordTextBox.Size = new Size(212, 27);
             passwordTextBox.TabIndex = 1;
             passwordTextBox.UseSystemPasswordChar = true;
             passwordTextBox.TextChanged += textBox_TextChanged;
@@ -112,7 +112,8 @@
             // 
             PicAmazon2.BackColor = Color.Transparent;
             PicAmazon2.Image = Properties.Resources.Amazon_icon;
-            PicAmazon2.Location = new Point(282, 44);
+            PicAmazon2.Location = new Point(10, 10);
+            PicAmazon2.Margin = new Padding(1, 1, 1, 1);
             PicAmazon2.Name = "PicAmazon2";
             PicAmazon2.Size = new Size(225, 225);
             PicAmazon2.SizeMode = PictureBoxSizeMode.AutoSize;
@@ -123,18 +124,19 @@
             // 
             lblLog.AutoSize = true;
             lblLog.Font = new Font("Segoe UI", 17F);
-            lblLog.Location = new Point(281, 272);
+            lblLog.Location = new Point(77, 236);
+            lblLog.Margin = new Padding(1, 0, 1, 0);
             lblLog.Name = "lblLog";
-            lblLog.Size = new Size(226, 91);
+            lblLog.Size = new Size(97, 40);
             lblLog.TabIndex = 6;
             lblLog.Text = "Log In";
             // 
             // Login
             // 
-            AutoScaleDimensions = new SizeF(20F, 48F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(789, 1147);
+            ClientSize = new Size(1280, 639);
             Controls.Add(lblLog);
             Controls.Add(PicAmazon2);
             Controls.Add(registerLink);
@@ -143,7 +145,7 @@
             Controls.Add(passwordTextBox);
             Controls.Add(emailTextBox);
             Controls.Add(loginButton);
-            Margin = new Padding(9, 10, 9, 10);
+            Margin = new Padding(4, 4, 4, 4);
             Name = "Login";
             Text = "Login";
             Load += Login_Load;

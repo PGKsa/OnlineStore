@@ -11,7 +11,7 @@ namespace OnlineStore
         private string AccountPassword{ get; }
         private List<Product> productList { get; set; }
 
-        public Acount(int accountId, string accountEmail, string accountPassword, List<product> productList)
+        public Acount(int accountId, string accountEmail, string accountPassword, List<Product> productList)
         {
             this.accountId = accountId;
             this.AccountEmail = accountEmail;

@@ -46,41 +46,41 @@
             // passwordTextLable
             // 
             passwordTextLable.AutoSize = true;
-            passwordTextLable.Location = new Point(129, 519);
-            passwordTextLable.Margin = new Padding(9, 0, 9, 0);
+            passwordTextLable.Location = new Point(53, 383);
+            passwordTextLable.Margin = new Padding(4, 0, 4, 0);
             passwordTextLable.Name = "passwordTextLable";
-            passwordTextLable.Size = new Size(168, 48);
+            passwordTextLable.Size = new Size(70, 20);
             passwordTextLable.TabIndex = 10;
             passwordTextLable.Text = "Password";
             // 
             // emailTextLable
             // 
             emailTextLable.AutoSize = true;
-            emailTextLable.Location = new Point(129, 394);
-            emailTextLable.Margin = new Padding(9, 0, 9, 0);
+            emailTextLable.Location = new Point(53, 332);
+            emailTextLable.Margin = new Padding(4, 0, 4, 0);
             emailTextLable.Name = "emailTextLable";
-            emailTextLable.Size = new Size(105, 48);
+            emailTextLable.Size = new Size(46, 20);
             emailTextLable.TabIndex = 9;
             emailTextLable.Text = "Email";
             // 
             // passwordTextBox
             // 
-            passwordTextBox.Location = new Point(132, 564);
-            passwordTextBox.Margin = new Padding(9, 6, 9, 6);
+            passwordTextBox.Location = new Point(52, 405);
+            passwordTextBox.Margin = new Padding(4, 2, 4, 2);
             passwordTextBox.Name = "passwordTextBox";
             passwordTextBox.PlaceholderText = "Enter password";
-            passwordTextBox.Size = new Size(525, 55);
+            passwordTextBox.Size = new Size(212, 27);
             passwordTextBox.TabIndex = 1;
             passwordTextBox.UseSystemPasswordChar = true;
             passwordTextBox.TextChanged += textBox_TextChanged;
             // 
             // emailTextBox
             // 
-            emailTextBox.Location = new Point(132, 439);
-            emailTextBox.Margin = new Padding(9, 6, 9, 6);
+            emailTextBox.Location = new Point(52, 354);
+            emailTextBox.Margin = new Padding(4, 2, 4, 2);
             emailTextBox.Name = "emailTextBox";
             emailTextBox.PlaceholderText = "name@example.com";
-            emailTextBox.Size = new Size(525, 55);
+            emailTextBox.Size = new Size(212, 27);
             emailTextBox.TabIndex = 0;
             emailTextBox.TextChanged += textBox_TextChanged;
             // 
@@ -89,10 +89,10 @@
             registerButton.BackColor = Color.FromArgb(250, 180, 80);
             registerButton.Enabled = false;
             registerButton.Font = new Font("Segoe UI", 11F);
-            registerButton.Location = new Point(289, 863);
-            registerButton.Margin = new Padding(9, 6, 9, 6);
+            registerButton.Location = new Point(96, 549);
+            registerButton.Margin = new Padding(4, 2, 4, 2);
             registerButton.Name = "registerButton";
-            registerButton.Size = new Size(210, 105);
+            registerButton.Size = new Size(84, 44);
             registerButton.TabIndex = 5;
             registerButton.Text = "Sign up";
             registerButton.UseVisualStyleBackColor = false;
@@ -101,20 +101,20 @@
             // confirmPasswordTextLable
             // 
             confirmPasswordTextLable.AutoSize = true;
-            confirmPasswordTextLable.Location = new Point(129, 643);
-            confirmPasswordTextLable.Margin = new Padding(9, 0, 9, 0);
+            confirmPasswordTextLable.Location = new Point(52, 434);
+            confirmPasswordTextLable.Margin = new Padding(4, 0, 4, 0);
             confirmPasswordTextLable.Name = "confirmPasswordTextLable";
-            confirmPasswordTextLable.Size = new Size(305, 48);
+            confirmPasswordTextLable.Size = new Size(127, 20);
             confirmPasswordTextLable.TabIndex = 13;
             confirmPasswordTextLable.Text = "Confirm Password";
             // 
             // cutomerRadioButton
             // 
             cutomerRadioButton.AutoSize = true;
-            cutomerRadioButton.Location = new Point(132, 759);
-            cutomerRadioButton.Margin = new Padding(9, 6, 9, 6);
+            cutomerRadioButton.Location = new Point(53, 500);
+            cutomerRadioButton.Margin = new Padding(4, 2, 4, 2);
             cutomerRadioButton.Name = "cutomerRadioButton";
-            cutomerRadioButton.Size = new Size(217, 52);
+            cutomerRadioButton.Size = new Size(93, 24);
             cutomerRadioButton.TabIndex = 3;
             cutomerRadioButton.TabStop = true;
             cutomerRadioButton.Text = "Customer";
@@ -124,10 +124,10 @@
             // sellerRadioButton
             // 
             sellerRadioButton.AutoSize = true;
-            sellerRadioButton.Location = new Point(505, 759);
-            sellerRadioButton.Margin = new Padding(9, 6, 9, 6);
+            sellerRadioButton.Location = new Point(171, 500);
+            sellerRadioButton.Margin = new Padding(4, 2, 4, 2);
             sellerRadioButton.Name = "sellerRadioButton";
-            sellerRadioButton.Size = new Size(152, 52);
+            sellerRadioButton.Size = new Size(67, 24);
             sellerRadioButton.TabIndex = 4;
             sellerRadioButton.TabStop = true;
             sellerRadioButton.Text = "Seller";
@@ -136,11 +136,11 @@
             // 
             // confirmPasswordTextBox
             // 
-            confirmPasswordTextBox.Location = new Point(132, 689);
-            confirmPasswordTextBox.Margin = new Padding(9, 6, 9, 6);
+            confirmPasswordTextBox.Location = new Point(53, 456);
+            confirmPasswordTextBox.Margin = new Padding(4, 2, 4, 2);
             confirmPasswordTextBox.Name = "confirmPasswordTextBox";
             confirmPasswordTextBox.PlaceholderText = "Re-enter password";
-            confirmPasswordTextBox.Size = new Size(525, 55);
+            confirmPasswordTextBox.Size = new Size(212, 27);
             confirmPasswordTextBox.TabIndex = 2;
             confirmPasswordTextBox.UseSystemPasswordChar = true;
             confirmPasswordTextBox.TextChanged += textBox_TextChanged;
@@ -149,11 +149,12 @@
             // 
             loginLink.AutoSize = true;
             loginLink.LinkColor = Color.FromArgb(0, 120, 200);
-            loginLink.Location = new Point(175, 978);
-            loginLink.Margin = new Padding(9, 0, 9, 0);
+            loginLink.Location = new Point(53, 604);
+            loginLink.Margin = new Padding(4, 0, 4, 0);
             loginLink.Name = "loginLink";
-            loginLink.Size = new Size(439, 96);
+            loginLink.Size = new Size(185, 40);
             loginLink.TabIndex = 6;
+            loginLink.TabStop = true;
             loginLink.Text = "Already Have An Account?\r\nClick here to sign in";
             loginLink.TextAlign = ContentAlignment.MiddleCenter;
             loginLink.LinkClicked += loginLink_LinkClicked;
@@ -162,9 +163,10 @@
             // 
             lblsignup.AutoSize = true;
             lblsignup.Font = new Font("Segoe UI", 17F);
-            lblsignup.Location = new Point(261, 272);
+            lblsignup.Location = new Point(96, 265);
+            lblsignup.Margin = new Padding(1, 0, 1, 0);
             lblsignup.Name = "lblsignup";
-            lblsignup.Size = new Size(266, 91);
+            lblsignup.Size = new Size(113, 40);
             lblsignup.TabIndex = 15;
             lblsignup.Text = "Sign up";
             // 
@@ -172,7 +174,8 @@
             // 
             PicAmazon1.BackColor = Color.Transparent;
             PicAmazon1.Image = Properties.Resources.Amazon_icon;
-            PicAmazon1.Location = new Point(282, 44);
+            PicAmazon1.Location = new Point(24, 27);
+            PicAmazon1.Margin = new Padding(1, 1, 1, 1);
             PicAmazon1.Name = "PicAmazon1";
             PicAmazon1.Size = new Size(225, 225);
             PicAmazon1.SizeMode = PictureBoxSizeMode.AutoSize;
@@ -181,10 +184,10 @@
             // 
             // Register
             // 
-            AutoScaleDimensions = new SizeF(20F, 48F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(789, 1147);
+            ClientSize = new Size(896, 745);
             Controls.Add(PicAmazon1);
             Controls.Add(lblsignup);
             Controls.Add(loginLink);
@@ -197,7 +200,7 @@
             Controls.Add(passwordTextBox);
             Controls.Add(emailTextBox);
             Controls.Add(registerButton);
-            Margin = new Padding(9, 6, 9, 6);
+            Margin = new Padding(4, 2, 4, 2);
             Name = "Register";
             Text = "Register";
             FormClosed += Register_FormClosed;

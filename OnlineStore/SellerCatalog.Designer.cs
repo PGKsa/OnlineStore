@@ -53,165 +53,175 @@
             // productListBox
             // 
             productListBox.FormattingEnabled = true;
-            productListBox.Location = new Point(1099, 201);
-            productListBox.Margin = new Padding(9, 10, 9, 10);
+            productListBox.Location = new Point(440, 84);
+            productListBox.Margin = new Padding(4);
             productListBox.Name = "productListBox";
-            productListBox.Size = new Size(1371, 1204);
+            productListBox.Size = new Size(551, 504);
             productListBox.TabIndex = 17;
             productListBox.TabStop = false;
+            productListBox.SelectedIndexChanged += productListBox_SelectedIndexChanged_1;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 20F);
-            label1.Location = new Point(1233, 82);
-            label1.Margin = new Padding(9, 0, 9, 0);
+            label1.Location = new Point(493, 34);
+            label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
-            label1.Size = new Size(558, 106);
+            label1.Size = new Size(238, 46);
             label1.TabIndex = 18;
             label1.Text = "Your products ";
             // 
             // newProductButton
             // 
+            newProductButton.AccessibleName = "";
             newProductButton.BackColor = Color.FromArgb(250, 180, 80);
-            newProductButton.Location = new Point(18, 973);
-            newProductButton.Margin = new Padding(9, 10, 9, 10);
+            newProductButton.Location = new Point(7, 405);
+            newProductButton.Margin = new Padding(4);
             newProductButton.Name = "newProductButton";
-            newProductButton.Size = new Size(338, 74);
+            newProductButton.Size = new Size(135, 31);
             newProductButton.TabIndex = 5;
             newProductButton.Text = "New Product";
             newProductButton.UseVisualStyleBackColor = false;
+            newProductButton.Click += newProductButton_Click_1;
             // 
             // removeProductButton
             // 
-            removeProductButton.Location = new Point(34, 1331);
-            removeProductButton.Margin = new Padding(9, 10, 9, 10);
+            removeProductButton.Location = new Point(14, 555);
+            removeProductButton.Margin = new Padding(4);
             removeProductButton.Name = "removeProductButton";
-            removeProductButton.Size = new Size(661, 74);
+            removeProductButton.Size = new Size(264, 31);
             removeProductButton.TabIndex = 8;
             removeProductButton.Text = "Remove Product";
             removeProductButton.UseVisualStyleBackColor = true;
+            removeProductButton.Click += removeProductButton_Click_1;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(18, 260);
-            label3.Margin = new Padding(9, 0, 9, 0);
+            label3.Location = new Point(7, 108);
+            label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
-            label3.Size = new Size(184, 48);
+            label3.Size = new Size(77, 20);
             label3.TabIndex = 21;
             label3.Text = "Product id";
             // 
             // productIdTextBox
             // 
-            productIdTextBox.Location = new Point(18, 317);
-            productIdTextBox.Margin = new Padding(9, 10, 9, 10);
+            productIdTextBox.AccessibleName = "";
+            productIdTextBox.Location = new Point(7, 132);
+            productIdTextBox.Margin = new Padding(4);
             productIdTextBox.Name = "productIdTextBox";
             productIdTextBox.PlaceholderText = "Enter product id";
-            productIdTextBox.Size = new Size(677, 55);
+            productIdTextBox.Size = new Size(273, 27);
             productIdTextBox.TabIndex = 0;
+            productIdTextBox.TextChanged += productIdTextBox_TextChanged;
             // 
             // productTitleTextBox
             // 
-            productTitleTextBox.Location = new Point(18, 458);
-            productTitleTextBox.Margin = new Padding(9, 10, 9, 10);
+            productTitleTextBox.AccessibleDescription = "";
+            productTitleTextBox.Location = new Point(7, 191);
+            productTitleTextBox.Margin = new Padding(4);
             productTitleTextBox.Name = "productTitleTextBox";
             productTitleTextBox.PlaceholderText = "Enter product title";
-            productTitleTextBox.Size = new Size(677, 55);
+            productTitleTextBox.Size = new Size(273, 27);
             productTitleTextBox.TabIndex = 1;
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(18, 401);
-            label4.Margin = new Padding(9, 0, 9, 0);
+            label4.Location = new Point(7, 167);
+            label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
-            label4.Size = new Size(222, 48);
+            label4.Size = new Size(93, 20);
             label4.TabIndex = 24;
             label4.Text = "Product Title";
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(18, 541);
-            label5.Margin = new Padding(9, 0, 9, 0);
+            label5.Location = new Point(7, 225);
+            label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
-            label5.Size = new Size(335, 48);
+            label5.Size = new Size(140, 20);
             label5.TabIndex = 26;
             label5.Text = "Product Description";
             // 
             // productDescriptionTextBox
             // 
-            productDescriptionTextBox.Location = new Point(18, 599);
-            productDescriptionTextBox.Margin = new Padding(9, 10, 9, 10);
+            productDescriptionTextBox.AccessibleDescription = "";
+            productDescriptionTextBox.Location = new Point(7, 250);
+            productDescriptionTextBox.Margin = new Padding(4);
             productDescriptionTextBox.Name = "productDescriptionTextBox";
             productDescriptionTextBox.PlaceholderText = "Enter product description";
-            productDescriptionTextBox.Size = new Size(677, 55);
+            productDescriptionTextBox.Size = new Size(273, 27);
             productDescriptionTextBox.TabIndex = 2;
             // 
             // productIdDeleteTextBox
             // 
-            productIdDeleteTextBox.Location = new Point(34, 1256);
-            productIdDeleteTextBox.Margin = new Padding(9, 10, 9, 10);
+            productIdDeleteTextBox.Location = new Point(14, 523);
+            productIdDeleteTextBox.Margin = new Padding(4);
             productIdDeleteTextBox.Name = "productIdDeleteTextBox";
             productIdDeleteTextBox.PlaceholderText = "Enter product id to remove";
-            productIdDeleteTextBox.Size = new Size(661, 55);
+            productIdDeleteTextBox.Size = new Size(267, 27);
             productIdDeleteTextBox.TabIndex = 7;
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(18, 682);
-            label6.Margin = new Padding(9, 0, 9, 0);
+            label6.Location = new Point(7, 284);
+            label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
-            label6.Size = new Size(232, 48);
+            label6.Size = new Size(96, 20);
             label6.TabIndex = 28;
             label6.Text = "Product Price";
             // 
             // productPriceTextBox
             // 
-            productPriceTextBox.Location = new Point(18, 740);
-            productPriceTextBox.Margin = new Padding(9, 10, 9, 10);
+            productPriceTextBox.Location = new Point(7, 308);
+            productPriceTextBox.Margin = new Padding(4);
             productPriceTextBox.Name = "productPriceTextBox";
             productPriceTextBox.PlaceholderText = "Enter product price";
-            productPriceTextBox.Size = new Size(677, 55);
+            productPriceTextBox.Size = new Size(273, 27);
             productPriceTextBox.TabIndex = 3;
             // 
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(18, 823);
-            label7.Margin = new Padding(9, 0, 9, 0);
+            label7.Location = new Point(7, 343);
+            label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
-            label7.Size = new Size(289, 48);
+            label7.Size = new Size(120, 20);
             label7.TabIndex = 30;
             label7.Text = "Product Quantity";
             // 
             // productQuantityTextBox
             // 
-            productQuantityTextBox.Location = new Point(18, 881);
-            productQuantityTextBox.Margin = new Padding(9, 10, 9, 10);
+            productQuantityTextBox.Location = new Point(7, 367);
+            productQuantityTextBox.Margin = new Padding(4);
             productQuantityTextBox.Name = "productQuantityTextBox";
             productQuantityTextBox.PlaceholderText = "Enter product quantity";
-            productQuantityTextBox.Size = new Size(677, 55);
+            productQuantityTextBox.Size = new Size(273, 27);
             productQuantityTextBox.TabIndex = 4;
             // 
             // updateProductButton
             // 
-            updateProductButton.Location = new Point(357, 973);
-            updateProductButton.Margin = new Padding(9, 10, 9, 10);
+            updateProductButton.Location = new Point(143, 405);
+            updateProductButton.Margin = new Padding(4);
             updateProductButton.Name = "updateProductButton";
-            updateProductButton.Size = new Size(338, 74);
+            updateProductButton.Size = new Size(135, 31);
             updateProductButton.TabIndex = 6;
             updateProductButton.Text = "Update Product";
             updateProductButton.UseVisualStyleBackColor = true;
+            updateProductButton.Click += updateProductButton_Click_1;
             // 
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources._109905_amazon_logo1;
-            pictureBox1.Location = new Point(16, 12);
+            pictureBox1.Location = new Point(6, 5);
+            pictureBox1.Margin = new Padding(1);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(679, 236);
+            pictureBox1.Size = new Size(272, 98);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 33;
             pictureBox1.TabStop = false;
@@ -219,19 +229,20 @@
             // pictureBox2
             // 
             pictureBox2.Image = Properties.Resources.products_list_img;
-            pictureBox2.Location = new Point(1099, 62);
+            pictureBox2.Location = new Point(440, 26);
+            pictureBox2.Margin = new Padding(1);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(132, 126);
+            pictureBox2.Size = new Size(53, 52);
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox2.TabIndex = 34;
             pictureBox2.TabStop = false;
             // 
             // SellerCatalog
             // 
-            AutoScaleDimensions = new SizeF(20F, 48F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(2514, 1447);
+            ClientSize = new Size(1243, 736);
             Controls.Add(pictureBox2);
             Controls.Add(pictureBox1);
             Controls.Add(updateProductButton);
@@ -250,7 +261,7 @@
             Controls.Add(newProductButton);
             Controls.Add(label1);
             Controls.Add(productListBox);
-            Margin = new Padding(9, 10, 9, 10);
+            Margin = new Padding(4);
             Name = "SellerCatalog";
             Text = "Seller Catalog";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();

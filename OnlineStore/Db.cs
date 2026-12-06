@@ -62,6 +62,7 @@ namespace OnlineStore
         }
 
         // --- Books ---
+        
 
         public List<Book> GetAllBooks()
         {
@@ -181,7 +182,7 @@ namespace OnlineStore
                 throw;
             }
         }
-
+        
         // --- CartItems ---
 
         public void AddToCart(int buyerId, int bookId, int quantity)
@@ -262,4 +263,15 @@ namespace OnlineStore
             cmd.ExecuteNonQuery();
         }
     }
+    public class Db
+    {
+        public static SqlConnection GetConnection()
+        {
+            //  الاتصال بقاعدة البيانات الخاص بمشروعك
+            string connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=BookStoreDB;Integrated Security=True";
+            return new SqlConnection(connectionString);
+        }
+    }
+
+
 }

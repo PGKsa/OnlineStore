@@ -242,7 +242,7 @@
             pictureBoxCart.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBoxCart.TabIndex = 35;
             pictureBoxCart.TabStop = false;
-            pictureBoxCart.Click += this.pictureBoxCart_Click;
+           // pictureBoxCart.Click += this.pictureBoxCart_Click;
             // 
             // picCatalog
             // 
