@@ -227,7 +227,8 @@
             Controls.Add(label2);
             Margin = new Padding(3, 4, 3, 4);
             Name = "SellerCatalog";
-            Text = "Form1";
+            Text = "Seller";
+            Load += SellerCatalog_Load;
             ResumeLayout(false);
             PerformLayout();
         }

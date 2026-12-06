@@ -133,6 +133,11 @@ namespace OnlineStore
                 }
             }
         }
+
+        private void SellerCatalog_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
     
