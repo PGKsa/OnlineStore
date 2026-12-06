@@ -1,0 +1,10 @@
+CREATE DATABASE BookStoreDB;
+GO
+USE BookStoreDB;
+GO
+
+DROP TABLE Users IF EXIST;
+DROP TABLE Books IF EXIST;
+DROP TABLE CartItems IF EXIST;
+
+OnlineStore/Book.cs
