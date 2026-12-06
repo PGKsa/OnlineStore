@@ -15,6 +15,7 @@ namespace OnlineStore
         {
             InitializeComponent();
             instance = this;
+            registerLink.TabStop = false;
         }
 
         private void textBox_TextChanged(object sender, EventArgs e)
@@ -93,10 +94,15 @@ namespace OnlineStore
 
         }
 
-        private void registerLink_LinkClicked(object sender, EventArgs e)
+        private void registerLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             this.Hide();
             new Register().Show();
+        }
+
+        private void Login_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
