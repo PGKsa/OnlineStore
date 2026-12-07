@@ -11,9 +11,13 @@ namespace OnlineStore
 {
     public partial class Catalog : Form
     {
-        public Catalog()
+        private readonly int currentBuyerId;
+        private readonly DatabaseOperation db = new DatabaseOperation();
+        public Catalog(int buyerId)
         {
+
             InitializeComponent();
+            currentBuyerId = buyerId;
             LoadProducts(); // استدعاء دالة تحميل المنتجات عند فتح الشاشة
         }
 
@@ -89,29 +93,29 @@ namespace OnlineStore
 
         private void removeProductButton_Click(object sender, EventArgs e)
         {
-            // استبدل removeIdTextBox باسم مربع النص الموجود فوق زر remove product في تصميمك
-
-            string idToRemove = removeProductButton.Text.Trim();
+            string idToRemove = removeProductTextBox.Text.Trim();
 
             if (string.IsNullOrEmpty(idToRemove))
             {
-                MessageBox.Show("أدخل رقم الكتاب (Product ID) المراد حذفه");
+                MessageBox.Show("أدخل رقم الكتاب المراد حذفه");
                 return;
             }
 
             bool found = false;
+
             for (int i = cartListBox.Items.Count - 1; i >= 0; i--)
             {
-                string itemText = cartListBox.Items[i].ToString();
-                // يبحث عن العنصر الذي يبدأ برقم الكتاب المدخل
+                string itemText = cartListBox.Items[i].ToString()!;
+
                 if (itemText.StartsWith(idToRemove + " |"))
                 {
-                    // استخراج السعر لخصمه من المجموع الكلي
                     string[] parts = itemText.Split('|');
+
                     string pricePart = parts[3].Replace("$", "").Trim();
+
                     if (decimal.TryParse(pricePart, out decimal itemSubTotal))
                     {
-                        UpdateTotal(-itemSubTotal); // خصم السعر من المجموع
+                        UpdateTotal(-itemSubTotal);
                     }
 
                     cartListBox.Items.RemoveAt(i);
@@ -124,8 +128,6 @@ namespace OnlineStore
             {
                 MessageBox.Show("هذا الكتاب غير موجود في السلة");
             }
-
-
         }
 
         private void clearCartButton_Click(object sender, EventArgs e)

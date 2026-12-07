@@ -122,7 +122,7 @@ namespace OnlineStore
             using SqlCommand cmd = new SqlCommand(sql, conn);
             cmd.Parameters.AddWithValue("@Title", book.Title);
             cmd.Parameters.AddWithValue("@Price", book.Price);
-            cmd.Parameters.AddWithValue("@Quantity", book.Quantity);
+            cmd.Parameters.AddWithValue("@Quantity", 0);
             cmd.Parameters.AddWithValue("@SellerId", book.SellerId);
 
             conn.Open();
@@ -187,6 +187,10 @@ namespace OnlineStore
 
         public void AddToCart(int buyerId, int bookId, int quantity)
         {
+            if (quantity <= 0)
+            {
+                throw new Exception("Quantity must be greater than zero.");
+            }
             const string sql = @"
                 IF EXISTS (SELECT 1 FROM CartItems WHERE BuyerId = @BuyerId AND BookId = @BookId)
                 BEGIN

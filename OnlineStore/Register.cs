@@ -8,6 +8,7 @@ namespace OnlineStore
         {
             InitializeComponent();
             loginLink.TabStop = false;
+            this.AcceptButton = registerButton;
         }
 
         private void textBox_TextChanged(object sender, EventArgs e)
@@ -98,9 +99,9 @@ namespace OnlineStore
                     }
 
                     string fullName = email.Split('@')[0];
-                    string query = @"INSERT INTO Users
-                    (FullName, Email, PasswordHash, Role)
-                    VALUES (@name, @email, @pass, 'Buyer')";
+                    string role = sellerRadioButton.Checked ? "Seller" : "Buyer";
+                    string query = @"INSERT INTO Users (FullName, Email, PasswordHash, Role) VALUES (@name, @email, @pass, @role)";
+
 
                     using (SqlCommand cmd =
                         new SqlCommand(query, con))
@@ -108,6 +109,7 @@ namespace OnlineStore
                     {
                         cmd.Parameters.AddWithValue("@name", fullName);
                         cmd.Parameters.AddWithValue("@email", email);
+                        cmd.Parameters.AddWithValue("@role", role);
 
                         // يجب استبدال pass بهاش آمن قبل التخزين
 

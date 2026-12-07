@@ -16,6 +16,7 @@ namespace OnlineStore
             InitializeComponent();
             instance = this;
             registerLink.TabStop = false;
+            this.AcceptButton = loginButton;
         }
 
         private void textBox_TextChanged(object sender, EventArgs e)
@@ -33,63 +34,65 @@ namespace OnlineStore
 
         private void loginButton_Click(object sender, EventArgs e)
         {
-
             string email = emailTextBox.Text.Trim();
             string pass = passwordTextBox.Text;
 
             if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(pass))
             {
-                MessageBox.Show("الرجاء إدخال البريد الإلكتروني وكلمة المرور");
+                MessageBox.Show("الرجاء ادخال البريد الإلكتروني وكلمة المرور.");
                 return;
             }
 
             try
             {
+                int userId;
+                string role;
 
-                using SqlConnection con = Db.GetConnection();
-
-                con.Open();
-                string query = "SELECT Role FROM Users WHERE Email = @email AND PasswordHash = @pass";
-
-                using SqlCommand cmd = new SqlCommand(query, con);
-
-                cmd.Parameters.AddWithValue("@email", email);
-
-                cmd.Parameters.AddWithValue("@pass", pass);
-
-                object roleObj = cmd.ExecuteScalar();
-
-                if (roleObj != null)
+                using (SqlConnection con = Db.GetConnection())
                 {
-                    string role = roleObj.ToString();
-                    MessageBox.Show("تم تسجيل الدخول بنجاح!");
-                    if (role == "Seller")
+                    con.Open();
+
+                    string query = @"
+                SELECT UserId, Role
+                FROM Users
+                WHERE Email = @email AND PasswordHash = @pass";
+
+                    using SqlCommand cmd = new SqlCommand(query, con);
+                    cmd.Parameters.AddWithValue("@email", email);
+                    cmd.Parameters.AddWithValue("@pass", pass);
+
+                    using SqlDataReader reader = cmd.ExecuteReader();
+
+                    if (!reader.Read())
                     {
-                        this.Hide(); // 1. اخفِ نافذة الدخول
-                        SellerCatalog f2 = new SellerCatalog(); // 2. جهّز النافذة الثانية
-                        f2.FormClosed += (s, args) => Application.Exit(); // 3. أغلق البرنامج إذا قفل المستخدم النافذة من X
-                        f2.Show(); // 4. افتح النافذة الثانية
-                    }
-                    else
-                    {
-                        this.Hide(); // 1. اخفِ نافذة الدخول
-                        Catalog f2 = new Catalog(); // 2. جهّز النافذة الثانية
-                        f2.FormClosed += (s, args) => Application.Exit(); // 3. أغلق البرنامج إذا قفل المستخدم النافذة من X
-                        f2.Show(); // 4. افتح النافذة الثانية
+                        MessageBox.Show("كلمة مرور او بريد غير صحيح.");
+                        return;
                     }
 
+                    userId = reader.GetInt32(0);
+                    role = reader.GetString(1);
+                }
 
+                MessageBox.Show("تم تسجيل الدخول!");
 
+                this.Hide();
+
+                if (role == "Seller")
+                {
+                    SellerCatalog form = new SellerCatalog();
+                    form.FormClosed += (s, args) => Application.Exit();
+                    form.Show();
                 }
                 else
                 {
-                    MessageBox.Show("البريد الإلكتروني أو كلمة المرور غير صحيحة");
+                    Catalog form = new Catalog(userId);
+                    form.FormClosed += (s, args) => Application.Exit();
+                    form.Show();
                 }
             }
-
             catch (Exception ex)
             {
-                MessageBox.Show("خطأ في الاتصال: " + ex.Message);
+                MessageBox.Show("Database error: " + ex.Message);
             }
 
         }
