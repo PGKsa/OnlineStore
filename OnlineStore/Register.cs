@@ -41,92 +41,29 @@ namespace OnlineStore
 
             string confirm = confirmPasswordTextBox.Text;
 
-            // التحقق من الحقول
-
-            if (string.IsNullOrEmpty(email) ||
-
-                string.IsNullOrEmpty(pass) ||
-
-                string.IsNullOrEmpty(confirm))
-
-            {
-
-                MessageBox.Show("الرجاء تعبئة جميع الحقول");
-
-                return;
-
-            }
-
-            // التحقق من البريد الإلكتروني
-
             if (!email.Contains("@"))
             {
-                MessageBox.Show("البريد الإلكتروني غير صحيح");
+                MessageBox.Show("البريد الإلكتروني غير صحيح. الرجاء إدخال بريد إلكتروني صحيح.");
                 return;
             }
-
-            // التحقق من كلمة المرور
 
             if (pass != confirm)
             {
-                MessageBox.Show("كلمة المرور وتأكيدها غير متطابقتين");
+                MessageBox.Show("كلمة المرور غير متطابقة. الرجاء إعادة إدخال كلمة المرور.");
                 return;
             }
 
-            try
+            if (DatabaseOperation.EmailExists(email))
             {
-                using (SqlConnection con = Db.GetConnection())
-                {
-                    con.Open();
-
-                    // التحقق من عدم تكرار البريد
-
-                    string checkQuery =
-                        "SELECT COUNT(*) FROM Users WHERE Email = @email";
-
-                    using (SqlCommand checkCmd =
-                        new SqlCommand(checkQuery, con))
-
-                    {
-
-                        checkCmd.Parameters.AddWithValue("@email", email);
-                        int count = (int)checkCmd.ExecuteScalar();
-                        if (count > 0)
-                        {
-                            MessageBox.Show("البريد الإلكتروني مسجل مسبقاً");
-                            return;
-                        }
-                    }
-
-                    string fullName = email.Split('@')[0];
-                    string role = sellerRadioButton.Checked ? "Seller" : "Buyer";
-                    string query = @"INSERT INTO Users (FullName, Email, PasswordHash, Role) VALUES (@name, @email, @pass, @role)";
-
-
-                    using (SqlCommand cmd =
-                        new SqlCommand(query, con))
-
-                    {
-                        cmd.Parameters.AddWithValue("@name", fullName);
-                        cmd.Parameters.AddWithValue("@email", email);
-                        cmd.Parameters.AddWithValue("@role", role);
-
-                        // يجب استبدال pass بهاش آمن قبل التخزين
-
-                        cmd.Parameters.AddWithValue("@pass", pass);
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-
-                MessageBox.Show("تم إنشاء الحساب بنجاح!");
-                loginLink_LinkClicked(this, null);
+                MessageBox.Show("البريد الإلكتروني موجود مسبقاً. الرجاء استخدام بريد إلكتروني آخر.");
+                return;
             }
 
-            catch (Exception ex)
-            {
-                MessageBox.Show("خطأ أثناء التسجيل: " + ex.Message);
-            }
+            DatabaseOperation.RegisterUser(email.Split("@")[0], email, pass, cutomerRadioButton.Checked ? "Customer" : "Seller");
+            MessageBox.Show("تم إنشاء الحساب بنجاح!");
+            loginLink_LinkClicked(this, null);
         }
+
 
         private void loginLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
@@ -142,11 +79,6 @@ namespace OnlineStore
         private void radioButtons_CheckedChanged(object sender, EventArgs e)
         {
             registerButton.Enabled = canRegister();
-        }
-
-        private void Register_Load(object sender, EventArgs e)
-        {
-
         }
     }
 

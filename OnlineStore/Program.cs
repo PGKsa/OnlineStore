@@ -1,7 +1,10 @@
+using Microsoft.Identity.Client;
+
 namespace OnlineStore
 {
     internal static class Program
     {
+        public static Account? CurrentUser { get; set; }
         /// <summary>
         ///  The main entry point for the application.
         /// </summary>

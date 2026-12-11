@@ -6,7 +6,7 @@ namespace OnlineStore
     {
         // --- Users ---
 
-        public bool EmailExists(string email)
+        public static bool EmailExists(string email)
         {
             const string sql = "SELECT COUNT(1) FROM Users WHERE Email = @Email;";
             using SqlConnection conn = Db.GetConnection();
@@ -18,7 +18,7 @@ namespace OnlineStore
             return count > 0;
         }
 
-        public int RegisterUser(string fullName, string email, string password, string role)
+        public static int RegisterUser(string fullName, string email, string password, string role)
         {
             const string sql = @"
                 INSERT INTO Users (FullName, Email, Password, Role)
@@ -36,7 +36,7 @@ namespace OnlineStore
             return (int)cmd.ExecuteScalar();
         }
 
-        public (int UserId, string FullName, string Role)? LoginUser(string email, string password)
+        public static (int UserId, string FullName, string Role)? LoginUser(string email, string password)
         {
             const string sql = @"
                 SELECT UserId, FullName, Role
@@ -64,7 +64,7 @@ namespace OnlineStore
         // --- Books ---
         
 
-        public List<Book> GetAllBooks()
+        public static List<Book> GetAllBooks()
         {
             const string sql = "SELECT BookId, Title, Price, Quantity, SellerId FROM Books;";
             List<Book> books = new List<Book>();
@@ -88,7 +88,7 @@ namespace OnlineStore
             return books;
         }
 
-        public Book? GetBookById(int bookId)
+        public static Book? GetBookById(int bookId)
         {
             const string sql = "SELECT BookId, Title, Price, Quantity, SellerId FROM Books WHERE BookId = @BookId;";
             using SqlConnection conn = Db.GetConnection();
@@ -111,7 +111,7 @@ namespace OnlineStore
             return null;
         }
 
-        public int AddBook(Book book)
+        public static int AddBook(Book book)
         {
             const string sql = @"
                 INSERT INTO Books (Title, Price, Quantity, SellerId)
@@ -129,7 +129,7 @@ namespace OnlineStore
             return (int)cmd.ExecuteScalar();
         }
 
-        public bool UpdateBook(Book book)
+        public static bool UpdateBook(Book book)
         {
             const string sql = @"
                 UPDATE Books
@@ -148,7 +148,7 @@ namespace OnlineStore
             return cmd.ExecuteNonQuery() > 0;
         }
 
-        public bool DeleteBook(int bookId, int sellerId)
+        public static bool DeleteBook(int bookId, int sellerId)
         {
             const string deleteCartSql = "DELETE FROM CartItems WHERE BookId = @BookId;";
             const string deleteBookSql = "DELETE FROM Books WHERE BookId = @BookId AND SellerId = @SellerId;";
@@ -185,7 +185,7 @@ namespace OnlineStore
         
         // --- CartItems ---
 
-        public void AddToCart(int buyerId, int bookId, int quantity)
+        public static void AddToCart(int buyerId, int bookId, int quantity)
         {
             if (quantity <= 0)
             {
@@ -214,7 +214,7 @@ namespace OnlineStore
             cmd.ExecuteNonQuery();
         }
 
-        public List<(int CartItemId, Book Book, int CartQuantity)> GetCartItems(int buyerId)
+        public static List<(int CartItemId, Book Book, int CartQuantity)> GetCartItems(int buyerId)
         {
             const string sql = @"
                 SELECT c.CartItemId, c.Quantity, b.BookId, b.Title, b.Price, b.Quantity, b.SellerId
@@ -244,7 +244,7 @@ namespace OnlineStore
             return items;
         }
 
-        public bool RemoveFromCart(int cartItemId, int buyerId)
+        public static bool RemoveFromCart(int cartItemId, int buyerId)
         {
             const string sql = "DELETE FROM CartItems WHERE CartItemId = @CartItemId AND BuyerId = @BuyerId;";
             using SqlConnection conn = Db.GetConnection();

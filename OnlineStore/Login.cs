@@ -1,12 +1,14 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using System.Data;
 using System.Runtime.CompilerServices;
+using Microsoft.Data.SqlClient;
+using Microsoft.VisualBasic.ApplicationServices;
 
 namespace OnlineStore
 {
     public partial class Login : Form
     {
-        private static Login instance;
-        public static Form getInstance()
+        private static Login? instance;
+        public static Form? getInstance()
         {
             return instance;
         }
@@ -43,69 +45,25 @@ namespace OnlineStore
                 return;
             }
 
-            try
+            var user = DatabaseOperation.LoginUser(email, pass);
+            if (user == null)
             {
-                int userId;
-                string role;
-
-                using (SqlConnection con = Db.GetConnection())
-                {
-                    con.Open();
-
-                    string query = @"
-                SELECT UserId, Role
-                FROM Users
-                WHERE Email = @email AND PasswordHash = @pass";
-
-                    using SqlCommand cmd = new SqlCommand(query, con);
-                    cmd.Parameters.AddWithValue("@email", email);
-                    cmd.Parameters.AddWithValue("@pass", pass);
-
-                    using SqlDataReader reader = cmd.ExecuteReader();
-
-                    if (!reader.Read())
-                    {
-                        MessageBox.Show("كلمة مرور او بريد غير صحيح.");
-                        return;
-                    }
-
-                    userId = reader.GetInt32(0);
-                    role = reader.GetString(1);
-                }
-
-                MessageBox.Show("تم تسجيل الدخول!");
-
-                this.Hide();
-
-                if (role == "Seller")
-                {
-                    SellerCatalog form = new SellerCatalog();
-                    form.FormClosed += (s, args) => Application.Exit();
-                    form.Show();
-                }
-                else
-                {
-                    Catalog form = new Catalog(userId);
-                    form.FormClosed += (s, args) => Application.Exit();
-                    form.Show();
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Database error: " + ex.Message);
+                MessageBox.Show("كلمة مرور او بريد غير صحيح.");
+                return;
             }
 
+            Program.CurrentUser = new Account(user.Value.UserId, user.Value.FullName, email);
+
+            Form form = user.Value.Role == "Seller" ? new SellerCatalog() : new Catalog(user.Value.UserId);
+            form.FormClosed += (s, args) => Application.Exit();
+            form.Show();
+            this.Hide();
         }
 
         private void registerLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             this.Hide();
             new Register().Show();
-        }
-
-        private void Login_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }
