@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace OnlineStore
 {
     public class Account
     {
-        private int AccountId { get; }
+        public int AccountId { get; }
         private string AccountName { get; }
         private string AccountEmail { get; }
         private List<Product> ProductList { get; set; }
