@@ -1,0 +1,233 @@
+namespace OnlineStore
+{
+    partial class Checkout
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        private void InitializeComponent()
+        {
+            titleColumn = new ColumnHeader();
+            quantityColumn = new ColumnHeader();
+            priceColumn = new ColumnHeader();
+            subtotalColumn = new ColumnHeader();
+            titleLabel = new Label();
+            summaryListView = new ListView();
+            totalLabel = new Label();
+            fullNameLabel = new Label();
+            fullNameTextBox = new TextBox();
+            phoneLabel = new Label();
+            phoneTextBox = new TextBox();
+            cityLabel = new Label();
+            cityTextBox = new TextBox();
+            addressLabel = new Label();
+            addressTextBox = new TextBox();
+            paymentLabel = new Label();
+            cashRadioButton = new RadioButton();
+            cardRadioButton = new RadioButton();
+            notesLabel = new Label();
+            notesTextBox = new TextBox();
+            backButton = new Button();
+            confirmButton = new Button();
+            SuspendLayout();
+            titleColumn.Text = "Title";
+            titleColumn.Width = 180;
+            quantityColumn.Text = "Qty";
+            quantityColumn.Width = 45;
+            priceColumn.Text = "Unit price";
+            priceColumn.Width = 75;
+            subtotalColumn.Text = "Subtotal";
+            subtotalColumn.Width = 85;
+            titleLabel.Location = new Point(20, 10);
+            titleLabel.Name = "titleLabel";
+            titleLabel.Size = new Size(100, 15);
+            titleLabel.TabIndex = 0;
+            titleLabel.AutoSize = true;
+            titleLabel.Text = "Checkout";
+            titleLabel.Font = new Font("Segoe UI", 17F);
+            summaryListView.Location = new Point(24, 50);
+            summaryListView.Name = "summaryListView";
+            summaryListView.Size = new Size(392, 120);
+            summaryListView.TabIndex = 1;
+            summaryListView.View = View.Details;
+            summaryListView.FullRowSelect = true;
+            summaryListView.HeaderStyle = ColumnHeaderStyle.Nonclickable;
+            summaryListView.Columns.AddRange(new ColumnHeader[] { titleColumn, quantityColumn, priceColumn, subtotalColumn });
+            totalLabel.Location = new Point(24, 176);
+            totalLabel.Name = "totalLabel";
+            totalLabel.Size = new Size(100, 15);
+            totalLabel.TabIndex = 2;
+            totalLabel.AutoSize = true;
+            totalLabel.Text = "Total: $0";
+            totalLabel.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            fullNameLabel.Location = new Point(24, 206);
+            fullNameLabel.Name = "fullNameLabel";
+            fullNameLabel.Size = new Size(100, 15);
+            fullNameLabel.TabIndex = 3;
+            fullNameLabel.AutoSize = true;
+            fullNameLabel.Text = "Full name *";
+            fullNameTextBox.Location = new Point(24, 224);
+            fullNameTextBox.Name = "fullNameTextBox";
+            fullNameTextBox.Size = new Size(392, 23);
+            fullNameTextBox.TabIndex = 4;
+            fullNameTextBox.MaxLength = 100;
+            fullNameTextBox.TextChanged += input_Changed;
+            phoneLabel.Location = new Point(24, 254);
+            phoneLabel.Name = "phoneLabel";
+            phoneLabel.Size = new Size(100, 15);
+            phoneLabel.TabIndex = 5;
+            phoneLabel.AutoSize = true;
+            phoneLabel.Text = "Phone *";
+            phoneTextBox.Location = new Point(24, 272);
+            phoneTextBox.Name = "phoneTextBox";
+            phoneTextBox.Size = new Size(392, 23);
+            phoneTextBox.TabIndex = 6;
+            phoneTextBox.MaxLength = 10;
+            phoneTextBox.TextChanged += input_Changed;
+            phoneTextBox.PlaceholderText = "05XXXXXXXX";
+            cityLabel.Location = new Point(24, 302);
+            cityLabel.Name = "cityLabel";
+            cityLabel.Size = new Size(100, 15);
+            cityLabel.TabIndex = 7;
+            cityLabel.AutoSize = true;
+            cityLabel.Text = "City *";
+            cityTextBox.Location = new Point(24, 320);
+            cityTextBox.Name = "cityTextBox";
+            cityTextBox.Size = new Size(392, 23);
+            cityTextBox.TabIndex = 8;
+            cityTextBox.MaxLength = 100;
+            cityTextBox.TextChanged += input_Changed;
+            addressLabel.Location = new Point(24, 350);
+            addressLabel.Name = "addressLabel";
+            addressLabel.Size = new Size(100, 15);
+            addressLabel.TabIndex = 9;
+            addressLabel.AutoSize = true;
+            addressLabel.Text = "Delivery address *";
+            addressTextBox.Location = new Point(24, 368);
+            addressTextBox.Name = "addressTextBox";
+            addressTextBox.Size = new Size(392, 23);
+            addressTextBox.TabIndex = 10;
+            addressTextBox.MaxLength = 250;
+            addressTextBox.TextChanged += input_Changed;
+            paymentLabel.Location = new Point(24, 398);
+            paymentLabel.Name = "paymentLabel";
+            paymentLabel.Size = new Size(100, 15);
+            paymentLabel.TabIndex = 11;
+            paymentLabel.AutoSize = true;
+            paymentLabel.Text = "Payment method *";
+            cashRadioButton.Location = new Point(24, 416);
+            cashRadioButton.Name = "cashRadioButton";
+            cashRadioButton.Size = new Size(130, 19);
+            cashRadioButton.TabIndex = 12;
+            cashRadioButton.AutoSize = true;
+            cashRadioButton.Text = "Cash on delivery";
+            cashRadioButton.UseVisualStyleBackColor = true;
+            cashRadioButton.CheckedChanged += input_Changed;
+            cardRadioButton.Location = new Point(200, 416);
+            cardRadioButton.Name = "cardRadioButton";
+            cardRadioButton.Size = new Size(130, 19);
+            cardRadioButton.TabIndex = 13;
+            cardRadioButton.AutoSize = true;
+            cardRadioButton.Text = "Card on delivery";
+            cardRadioButton.UseVisualStyleBackColor = true;
+            cardRadioButton.CheckedChanged += input_Changed;
+            notesLabel.Location = new Point(24, 444);
+            notesLabel.Name = "notesLabel";
+            notesLabel.Size = new Size(100, 15);
+            notesLabel.TabIndex = 14;
+            notesLabel.AutoSize = true;
+            notesLabel.Text = "Notes (optional)";
+            notesTextBox.Location = new Point(24, 462);
+            notesTextBox.Name = "notesTextBox";
+            notesTextBox.Size = new Size(392, 55);
+            notesTextBox.TabIndex = 15;
+            notesTextBox.Multiline = true;
+            notesTextBox.AcceptsReturn = true;
+            notesTextBox.MaxLength = 500;
+            notesTextBox.ScrollBars = ScrollBars.Vertical;
+            backButton.Location = new Point(24, 530);
+            backButton.Name = "backButton";
+            backButton.Size = new Size(110, 33);
+            backButton.TabIndex = 17;
+            backButton.Text = "Back";
+            backButton.DialogResult = DialogResult.Cancel;
+            backButton.UseVisualStyleBackColor = true;
+            confirmButton.Location = new Point(266, 530);
+            confirmButton.Name = "confirmButton";
+            confirmButton.Size = new Size(150, 33);
+            confirmButton.TabIndex = 16;
+            confirmButton.Text = "Confirm order";
+            confirmButton.Enabled = false;
+            confirmButton.BackColor = Color.FromArgb(250, 180, 80);
+            confirmButton.Font = new Font("Segoe UI", 11F);
+            confirmButton.UseVisualStyleBackColor = false;
+            confirmButton.Click += confirmButton_Click;
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.WhiteSmoke;
+            ClientSize = new Size(440, 578);
+            CancelButton = backButton;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "Checkout";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Checkout";
+            Controls.Add(titleLabel);
+            Controls.Add(summaryListView);
+            Controls.Add(totalLabel);
+            Controls.Add(fullNameLabel);
+            Controls.Add(fullNameTextBox);
+            Controls.Add(phoneLabel);
+            Controls.Add(phoneTextBox);
+            Controls.Add(cityLabel);
+            Controls.Add(cityTextBox);
+            Controls.Add(addressLabel);
+            Controls.Add(addressTextBox);
+            Controls.Add(paymentLabel);
+            Controls.Add(cashRadioButton);
+            Controls.Add(cardRadioButton);
+            Controls.Add(notesLabel);
+            Controls.Add(notesTextBox);
+            Controls.Add(backButton);
+            Controls.Add(confirmButton);
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private ColumnHeader titleColumn;
+        private ColumnHeader quantityColumn;
+        private ColumnHeader priceColumn;
+        private ColumnHeader subtotalColumn;
+        private Label titleLabel;
+        private ListView summaryListView;
+        private Label totalLabel;
+        private Label fullNameLabel;
+        private TextBox fullNameTextBox;
+        private Label phoneLabel;
+        private TextBox phoneTextBox;
+        private Label cityLabel;
+        private TextBox cityTextBox;
+        private Label addressLabel;
+        private TextBox addressTextBox;
+        private Label paymentLabel;
+        private RadioButton cashRadioButton;
+        private RadioButton cardRadioButton;
+        private Label notesLabel;
+        private TextBox notesTextBox;
+        private Button backButton;
+        private Button confirmButton;
+    }
+}

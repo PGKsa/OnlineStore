@@ -41,7 +41,6 @@ namespace OnlineStore
         private void ClearFields()
         {
             productTitleTextBox.Clear();
-            productDescriptionTextBox.Clear();
             productPriceTextBox.Clear();
             productQuantityTextBox.Clear();
         }
