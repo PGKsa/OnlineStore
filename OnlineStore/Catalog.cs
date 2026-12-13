@@ -1,43 +1,64 @@
+using Microsoft.Data.SqlClient;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+
 namespace OnlineStore
 {
     public partial class Catalog : Form
     {
         private readonly int currentBuyerId;
+        private readonly List<CartLine> cart = new();
 
         public Catalog(int buyerId)
         {
             InitializeComponent();
             currentBuyerId = buyerId;
             LoadProducts(); // استدعاء دالة تحميل المنتجات عند فتح الشاشة
-            LoadCart();
         }
 
         private void LoadProducts()
         {
             catalogListBox.Items.Clear();
-            foreach (Book book in DatabaseOperation.GetAllBooks())
-                catalogListBox.Items.Add($"{book.BookId} - {book.Title} - ${book.Price} (In stock: {book.Quantity})");
+            using (SqlConnection con = Db.GetConnection())
+            {
+                con.Open();
+                string query = "SELECT BookId, Title, Price FROM Books";
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        string item = $"{reader["BookId"]} - {reader["Title"]} - ${reader["Price"]}";
+                        catalogListBox.Items.Add(item);
+                    }
+                }
+            }
         }
 
-        private void LoadCart()
+        // cartListBox is only a view of the cart list.
+        private void RefreshCart()
         {
             cartListBox.Items.Clear();
-            decimal total = 0;
-            foreach (var item in DatabaseOperation.GetCartItems(currentBuyerId))
-            {
-                decimal subTotal = item.Book.Price * item.CartQuantity;
-                cartListBox.Items.Add($"{item.Book.BookId} | {item.Book.Title} | Qty: {item.CartQuantity} | ${subTotal}");
-                total += subTotal;
-            }
-            totalAmount.Text = $"${total}";
+            foreach (CartLine line in cart)
+                cartListBox.Items.Add(line.ToString());
+
+            totalAmount.Text = $"${cart.Sum(l => l.Subtotal)}";
         }
 
         private void addProductButton_Click(object sender, EventArgs e)
         {
             if (!int.TryParse(addProductIdTextBox.Text, out int bookId) ||
-                !int.TryParse(addQuantityTextBox.Text, out int qty) || qty <= 0)
+                !int.TryParse(addQuantityTextBox.Text, out int qty))
             {
                 MessageBox.Show("الرجاء إدخال أرقام صحيحة لرقم الكتاب والكمية");
+                return;
+            }
+
+            if (qty <= 0)
+            {
+                MessageBox.Show("الكمية يجب أن تكون أكبر من صفر");
                 return;
             }
 
@@ -48,66 +69,84 @@ namespace OnlineStore
                 return;
             }
 
-            int inCart = DatabaseOperation.GetCartItems(currentBuyerId)
-                .Where(i => i.Book.BookId == bookId)
-                .Sum(i => i.CartQuantity);
-
-            if (qty > book.Quantity - inCart)
+            CartLine? line = cart.Find(l => l.BookId == bookId);
+            if (line == null)
             {
-                MessageBox.Show("الكمية المطلوبة غير متوفرة في المخزون.");
-                return;
+                cart.Add(new CartLine { BookId = bookId, Title = book.Title, Quantity = qty, UnitPrice = book.Price });
+            }
+            else
+            {
+                if (qty > int.MaxValue - line.Quantity)
+                {
+                    MessageBox.Show("الكمية كبيرة جداً");
+                    return;
+                }
+                line.Quantity += qty;
+                line.UnitPrice = book.Price;
             }
 
-            DatabaseOperation.AddToCart(currentBuyerId, bookId, qty);
-            LoadCart();
+            RefreshCart();
         }
 
         private void removeProductButton_Click(object sender, EventArgs e)
         {
-            if (!int.TryParse(removeProductTextBox.Text, out int bookId))
+            if (!int.TryParse(removeProductTextBox.Text.Trim(), out int bookId))
             {
                 MessageBox.Show("أدخل رقم الكتاب المراد حذفه");
                 return;
             }
 
-            var matches = DatabaseOperation.GetCartItems(currentBuyerId)
-                .Where(i => i.Book.BookId == bookId)
-                .ToList();
-
-            if (matches.Count == 0)
+            if (cart.RemoveAll(l => l.BookId == bookId) == 0)
             {
                 MessageBox.Show("هذا الكتاب غير موجود في السلة");
                 return;
             }
 
-            foreach (var item in matches)
-                DatabaseOperation.RemoveFromCart(item.CartItemId, currentBuyerId);
-            LoadCart();
+            RefreshCart();
         }
 
         private void clearCartButton_Click(object sender, EventArgs e)
         {
-            DatabaseOperation.ClearCart(currentBuyerId);
-            LoadCart();
+            cart.Clear();
+            RefreshCart();
         }
 
         private void purchaseButton_Click(object sender, EventArgs e)
         {
-            if (cartListBox.Items.Count == 0)
+            if (cart.Count == 0)
             {
                 MessageBox.Show("السلة فارغة! أضف كتباً أولاً قبل الشراء.");
                 return;
             }
 
-            bool done = DatabaseOperation.Checkout(currentBuyerId);
+            using var checkout = new Checkout(currentBuyerId, Program.CurrentUser?.AccountName ?? "", cart);
+            if (checkout.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            MessageBox.Show($"تم تأكيد طلبك بنجاح!\nرقم الطلب: {checkout.OrderId}\nالإجمالي: ${checkout.OrderTotal}");
+            cart.Clear();
+            RefreshCart();
             LoadProducts();
-            LoadCart();
-            MessageBox.Show(done ? "تمت عملية الشراء بنجاح!" : "الكمية المطلوبة لم تعد متوفرة. الرجاء تعديل السلة.");
         }
 
-        private void Catalog_Load(object sender, EventArgs e) { }
-        private void label7_Click(object sender, EventArgs e) { }
-        private void removeProductTextBox_TextChanged(object sender, EventArgs e) { }
-        private void label1_Click(object sender, EventArgs e) { }
+        private void Catalog_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void removeProductTextBox_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

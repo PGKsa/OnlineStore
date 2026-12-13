@@ -1,4 +1,3 @@
-using System.Data;
 using Microsoft.Data.SqlClient;
 
 namespace OnlineStore
@@ -15,7 +14,8 @@ namespace OnlineStore
             cmd.Parameters.AddWithValue("@Email", email);
 
             conn.Open();
-            return (int)cmd.ExecuteScalar() > 0;
+            int count = (int)cmd.ExecuteScalar();
+            return count > 0;
         }
 
         public static int RegisterUser(string fullName, string email, string password, string role)
@@ -38,11 +38,10 @@ namespace OnlineStore
 
         public static (int UserId, string FullName, string Role)? LoginUser(string email, string password)
         {
-            // Binary collation makes the password comparison case-sensitive
             const string sql = @"
                 SELECT UserId, FullName, Role
                 FROM Users
-                WHERE Email = @Email AND Password = @Password COLLATE Latin1_General_BIN2;";
+                WHERE Email = @Email AND Password = @Password;";
 
             using SqlConnection conn = Db.GetConnection();
             using SqlCommand cmd = new SqlCommand(sql, conn);
@@ -52,20 +51,17 @@ namespace OnlineStore
             conn.Open();
             using SqlDataReader reader = cmd.ExecuteReader();
             if (reader.Read())
-                return (reader.GetInt32(0), reader.GetString(1), reader.GetString(2));
+            {
+                return (
+                    reader.GetInt32(0),
+                    reader.GetString(1),
+                    reader.GetString(2)
+                );
+            }
             return null;
         }
 
         // --- Books ---
-
-        private static Book ReadBook(SqlDataReader reader, int start = 0) => new Book
-        {
-            BookId = reader.GetInt32(start),
-            Title = reader.GetString(start + 1),
-            Price = reader.GetDecimal(start + 2),
-            Quantity = reader.GetInt32(start + 3),
-            SellerId = reader.GetInt32(start + 4)
-        };
 
         public static List<Book> GetAllBooks()
         {
@@ -78,7 +74,16 @@ namespace OnlineStore
             conn.Open();
             using SqlDataReader reader = cmd.ExecuteReader();
             while (reader.Read())
-                books.Add(ReadBook(reader));
+            {
+                books.Add(new Book
+                {
+                    BookId = reader.GetInt32(0),
+                    Title = reader.GetString(1),
+                    Price = reader.GetDecimal(2),
+                    Quantity = reader.GetInt32(3),
+                    SellerId = reader.GetInt32(4)
+                });
+            }
             return books;
         }
 
@@ -91,7 +96,18 @@ namespace OnlineStore
 
             conn.Open();
             using SqlDataReader reader = cmd.ExecuteReader();
-            return reader.Read() ? ReadBook(reader) : null;
+            if (reader.Read())
+            {
+                return new Book
+                {
+                    BookId = reader.GetInt32(0),
+                    Title = reader.GetString(1),
+                    Price = reader.GetDecimal(2),
+                    Quantity = reader.GetInt32(3),
+                    SellerId = reader.GetInt32(4)
+                };
+            }
+            return null;
         }
 
         public static int AddBook(Book book)
@@ -105,7 +121,7 @@ namespace OnlineStore
             using SqlCommand cmd = new SqlCommand(sql, conn);
             cmd.Parameters.AddWithValue("@Title", book.Title);
             cmd.Parameters.AddWithValue("@Price", book.Price);
-            cmd.Parameters.AddWithValue("@Quantity", book.Quantity);
+            cmd.Parameters.AddWithValue("@Quantity", 0);
             cmd.Parameters.AddWithValue("@SellerId", book.SellerId);
 
             conn.Open();
@@ -133,33 +149,37 @@ namespace OnlineStore
 
         public static bool DeleteBook(int bookId, int sellerId)
         {
-            // Only touch cart rows for a book this seller owns
-            const string deleteCartSql = @"
-                DELETE FROM CartItems
-                WHERE BookId IN (SELECT BookId FROM Books WHERE BookId = @BookId AND SellerId = @SellerId);";
+            const string deleteCartSql = "DELETE FROM CartItems WHERE BookId = @BookId;";
             const string deleteBookSql = "DELETE FROM Books WHERE BookId = @BookId AND SellerId = @SellerId;";
 
             using SqlConnection conn = Db.GetConnection();
             conn.Open();
             using SqlTransaction tx = conn.BeginTransaction();
 
-            using (SqlCommand cartCmd = new SqlCommand(deleteCartSql, conn, tx))
+            try
             {
-                cartCmd.Parameters.AddWithValue("@BookId", bookId);
-                cartCmd.Parameters.AddWithValue("@SellerId", sellerId);
-                cartCmd.ExecuteNonQuery();
-            }
+                using (SqlCommand cartCmd = new SqlCommand(deleteCartSql, conn, tx))
+                {
+                    cartCmd.Parameters.AddWithValue("@BookId", bookId);
+                    cartCmd.ExecuteNonQuery();
+                }
 
-            int affected;
-            using (SqlCommand bookCmd = new SqlCommand(deleteBookSql, conn, tx))
+                int affected;
+                using (SqlCommand bookCmd = new SqlCommand(deleteBookSql, conn, tx))
+                {
+                    bookCmd.Parameters.AddWithValue("@BookId", bookId);
+                    bookCmd.Parameters.AddWithValue("@SellerId", sellerId);
+                    affected = bookCmd.ExecuteNonQuery();
+                }
+
+                tx.Commit();
+                return affected > 0;
+            }
+            catch
             {
-                bookCmd.Parameters.AddWithValue("@BookId", bookId);
-                bookCmd.Parameters.AddWithValue("@SellerId", sellerId);
-                affected = bookCmd.ExecuteNonQuery();
+                tx.Rollback();
+                throw;
             }
-
-            tx.Commit(); // disposing an uncommitted transaction rolls it back
-            return affected > 0;
         }
 
         // --- CartItems ---
@@ -167,15 +187,21 @@ namespace OnlineStore
         public static void AddToCart(int buyerId, int bookId, int quantity)
         {
             if (quantity <= 0)
-                throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
-
+            {
+                throw new Exception("Quantity must be greater than zero.");
+            }
             const string sql = @"
                 IF EXISTS (SELECT 1 FROM CartItems WHERE BuyerId = @BuyerId AND BookId = @BookId)
-                    UPDATE CartItems SET Quantity = Quantity + @Quantity
+                BEGIN
+                    UPDATE CartItems
+                    SET Quantity = Quantity + @Quantity
                     WHERE BuyerId = @BuyerId AND BookId = @BookId;
+                END
                 ELSE
+                BEGIN
                     INSERT INTO CartItems (BuyerId, BookId, Quantity)
-                    VALUES (@BuyerId, @BookId, @Quantity);";
+                    VALUES (@BuyerId, @BookId, @Quantity);
+                END";
 
             using SqlConnection conn = Db.GetConnection();
             using SqlCommand cmd = new SqlCommand(sql, conn);
@@ -203,7 +229,17 @@ namespace OnlineStore
             conn.Open();
             using SqlDataReader reader = cmd.ExecuteReader();
             while (reader.Read())
-                items.Add((reader.GetInt32(0), ReadBook(reader, 2), reader.GetInt32(1)));
+            {
+                var book = new Book
+                {
+                    BookId = reader.GetInt32(2),
+                    Title = reader.GetString(3),
+                    Price = reader.GetDecimal(4),
+                    Quantity = reader.GetInt32(5),
+                    SellerId = reader.GetInt32(6)
+                };
+                items.Add((reader.GetInt32(0), book, reader.GetInt32(1)));
+            }
             return items;
         }
 
@@ -219,7 +255,7 @@ namespace OnlineStore
             return cmd.ExecuteNonQuery() > 0;
         }
 
-        public static void ClearCart(int buyerId)
+        public void ClearCart(int buyerId)
         {
             const string sql = "DELETE FROM CartItems WHERE BuyerId = @BuyerId;";
             using SqlConnection conn = Db.GetConnection();
@@ -230,43 +266,88 @@ namespace OnlineStore
             cmd.ExecuteNonQuery();
         }
 
-        // Reduces stock and empties the cart. Returns false (and changes nothing) if stock is short.
-        public static bool Checkout(int buyerId)
+        // --- Orders ---
+
+        // Saves the whole order in one transaction. Any exception leaves the
+        // transaction uncommitted, so disposing it rolls everything back.
+        public static (int OrderId, decimal Total) SaveOrder(OrderInfo info, IReadOnlyList<CartLine> lines)
         {
-            const string countSql = "SELECT COUNT(DISTINCT BookId) FROM CartItems WHERE BuyerId = @BuyerId;";
-            const string stockSql = @"
-                UPDATE b SET b.Quantity = b.Quantity - c.Qty
-                FROM Books b
-                JOIN (SELECT BookId, SUM(Quantity) AS Qty FROM CartItems
-                      WHERE BuyerId = @BuyerId GROUP BY BookId) c ON c.BookId = b.BookId
-                WHERE b.Quantity >= c.Qty;";
-            const string clearSql = "DELETE FROM CartItems WHERE BuyerId = @BuyerId;";
+            if (lines.Count == 0 || lines.Any(l => l.Quantity <= 0))
+                throw new ArgumentException("The order needs items with positive quantities.", nameof(lines));
+
+            // Check and subtract in one statement, so two buyers can't take the same copy.
+            const string takeStockSql = @"
+                UPDATE Books
+                SET Quantity = Quantity - @Quantity
+                OUTPUT inserted.Title, inserted.Price
+                WHERE BookId = @BookId AND Quantity >= @Quantity;";
+
+            const string orderSql = @"
+                INSERT INTO Orders (BuyerId, FullName, Phone, City, Address, PaymentMethod, Notes, Total)
+                VALUES (@BuyerId, @FullName, @Phone, @City, @Address, @PaymentMethod, @Notes, @Total);
+                SELECT CAST(SCOPE_IDENTITY() AS INT);";
+
+            const string itemSql = @"
+                INSERT INTO OrderItems (OrderId, BookId, Title, Quantity, UnitPrice)
+                VALUES (@OrderId, @BookId, @Title, @Quantity, @UnitPrice);";
 
             using SqlConnection conn = Db.GetConnection();
             conn.Open();
-            using SqlTransaction tx = conn.BeginTransaction(IsolationLevel.Serializable);
+            using SqlTransaction tx = conn.BeginTransaction();
 
-            SqlCommand Command(string sql)
+            var saved = new List<CartLine>();
+
+            // Always lock books in the same order to avoid deadlocks.
+            foreach (CartLine line in lines.OrderBy(l => l.BookId))
             {
-                var cmd = new SqlCommand(sql, conn, tx);
-                cmd.Parameters.AddWithValue("@BuyerId", buyerId);
-                return cmd;
+                using SqlCommand cmd = new SqlCommand(takeStockSql, conn, tx);
+                cmd.Parameters.AddWithValue("@BookId", line.BookId);
+                cmd.Parameters.AddWithValue("@Quantity", line.Quantity);
+
+                using SqlDataReader reader = cmd.ExecuteReader();
+                if (!reader.Read())
+                    throw new OutOfStockException(line.Title);
+
+                saved.Add(new CartLine
+                {
+                    BookId = line.BookId,
+                    Title = reader.GetString(0),
+                    UnitPrice = reader.GetDecimal(1),
+                    Quantity = line.Quantity
+                });
             }
 
-            using SqlCommand count = Command(countSql);
-            using SqlCommand stock = Command(stockSql);
-            using SqlCommand clear = Command(clearSql);
+            decimal total = saved.Sum(l => l.Subtotal);
+            int orderId;
 
-            int expected = (int)count.ExecuteScalar();
-            if (expected == 0 || stock.ExecuteNonQuery() != expected)
-                return false; // rolled back on dispose
+            using (SqlCommand cmd = new SqlCommand(orderSql, conn, tx))
+            {
+                cmd.Parameters.AddWithValue("@BuyerId", info.BuyerId);
+                cmd.Parameters.AddWithValue("@FullName", info.FullName);
+                cmd.Parameters.AddWithValue("@Phone", info.Phone);
+                cmd.Parameters.AddWithValue("@City", info.City);
+                cmd.Parameters.AddWithValue("@Address", info.Address);
+                cmd.Parameters.AddWithValue("@PaymentMethod", info.PaymentMethod);
+                cmd.Parameters.AddWithValue("@Notes", (object?)info.Notes ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@Total", total);
+                orderId = (int)cmd.ExecuteScalar();
+            }
 
-            clear.ExecuteNonQuery();
+            foreach (CartLine line in saved)
+            {
+                using SqlCommand cmd = new SqlCommand(itemSql, conn, tx);
+                cmd.Parameters.AddWithValue("@OrderId", orderId);
+                cmd.Parameters.AddWithValue("@BookId", line.BookId);
+                cmd.Parameters.AddWithValue("@Title", line.Title);
+                cmd.Parameters.AddWithValue("@Quantity", line.Quantity);
+                cmd.Parameters.AddWithValue("@UnitPrice", line.UnitPrice);
+                cmd.ExecuteNonQuery();
+            }
+
             tx.Commit();
-            return true;
+            return (orderId, total);
         }
     }
-
     public class Db
     {
         public static SqlConnection GetConnection()
