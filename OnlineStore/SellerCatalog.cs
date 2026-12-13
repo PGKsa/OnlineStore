@@ -1,13 +1,8 @@
-﻿
-using Microsoft.Data.SqlClient;
-
 namespace OnlineStore
 {
     public partial class SellerCatalog : Form
     {
-        string connectionString = @"Server=(localdb)\MSSQLLocalDB;Database=BookStoreDB;Trusted_Connection=True;TrustServerCertificate=True;";
-        // نص الاتصال بقاعدة البيانات BookStoreDB
-        int currentSellerId = 1;
+        private int CurrentSellerId => Program.CurrentUser!.AccountId;
 
         public SellerCatalog()
         {
@@ -18,17 +13,11 @@ namespace OnlineStore
         private void LoadBooks()
         {
             productListBox.Items.Clear();
-
-            if (Program.CurrentUser == null)
+            foreach (Book book in DatabaseOperation.GetAllBooks())
             {
-                MessageBox.Show("الرجاء تسجيل الدخول كبائع لعرض المنتجات.");
-                return;
+                if (book.SellerId == CurrentSellerId)
+                    productListBox.Items.Add(book);
             }
-
-            var list = DatabaseOperation.GetBooksBySeller(Program.CurrentUser.AccountId);
-
-            foreach (Book book in list)
-                productListBox.Items.Add($"{book.BookId} | {book.Title} | {book.Price}");
         }
 
         private void ClearFields()
@@ -38,128 +27,81 @@ namespace OnlineStore
             productQuantityTextBox.Clear();
         }
 
+        // Validates the input fields; returns null (after telling the user) if they are invalid
+        private Book? ReadFields()
+        {
+            string title = productTitleTextBox.Text.Trim();
+            if (title.Length == 0 || title.Length > 150)
+            {
+                MessageBox.Show("يرجى إدخال اسم المنتج (150 حرفاً كحد أقصى).");
+                return null;
+            }
+
+            if (!decimal.TryParse(productPriceTextBox.Text, out decimal price) || price <= 0 || price > 99999999.99m)
+            {
+                MessageBox.Show("يرجى إدخال سعر صحيح.");
+                return null;
+            }
+
+            if (!int.TryParse(productQuantityTextBox.Text, out int quantity) || quantity < 0)
+            {
+                MessageBox.Show("يرجى إدخال كمية صحيحة.");
+                return null;
+            }
+
+            return new Book { Title = title, Price = price, Quantity = quantity, SellerId = CurrentSellerId };
+        }
+
         private void newProductButton_Click_1(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(productTitleTextBox.Text) ||
-                string.IsNullOrWhiteSpace(productPriceTextBox.Text) ||
-                string.IsNullOrWhiteSpace(productQuantityTextBox.Text))
-            {
-                MessageBox.Show("يرجى إدخال اسم المنتج والسعر والكمية.");
-                return;
-            }
+            Book? book = ReadFields();
+            if (book == null) return;
 
-            string bookTitle = productTitleTextBox.Text;
-            int bookPrice;
-            int bookQuantity;
-            if (string.IsNullOrWhiteSpace(bookTitle) ||
-                !int.TryParse(productPriceTextBox.Text, out bookPrice) ||
-                !int.TryParse(productQuantityTextBox.Text, out bookQuantity))
-            {
-                MessageBox.Show("يرجى إدخال اسم المنتج والسعر والكمية بشكل صحيح.");
-                return;
-            }
-
-            Book book = new Book(
-                -1, // سيتم تعيينه تلقائيًا بواسطة قاعدة البيانات
-                productTitleTextBox.Text,
-                bookPrice,
-                currentSellerId,
-                bookQuantity);
-           
             DatabaseOperation.AddBook(book);
-
             LoadBooks();
             ClearFields();
-
             MessageBox.Show("تمت إضافة المنتج بنجاح!");
         }
 
         private void updateProductButton_Click_1(object sender, EventArgs e)
         {
-            if (productListBox.SelectedItem == null)
+            if (productListBox.SelectedItem is not Book selected)
             {
                 MessageBox.Show("يرجى تحديد منتج من القائمة أولاً لتحديثه.");
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(productTitleTextBox.Text) ||
-                !decimal.TryParse(productPriceTextBox.Text, out decimal price) ||
-                price <= 0 ||
-                !int.TryParse(productQuantityTextBox.Text, out int quantity) ||
-                quantity < 0)
-            {
-                MessageBox.Show("يرجى إدخال بيانات صحيحة للمنتج.");
-                return;
-            }
+            Book? book = ReadFields();
+            if (book == null) return;
+            book.BookId = selected.BookId;
 
-            string selectedItem = productListBox.SelectedItem.ToString()!;
-            int bookId = int.Parse(selectedItem.Split('|')[0].Trim());
-
-            DatabaseOperation.UpdateBook(new Book(bookId, productTitleTextBox.Text, price, currentSellerId, quantity));
-
+            bool updated = DatabaseOperation.UpdateBook(book);
             LoadBooks();
             ClearFields();
-
-            MessageBox.Show("تم تحديث بيانات المنتج بنجاح!");
+            MessageBox.Show(updated ? "تم تحديث بيانات المنتج بنجاح!" : "تعذر تحديث المنتج.");
         }
 
         private void removeProductButton_Click_1(object sender, EventArgs e)
         {
-            if (productListBox.SelectedItem == null)
+            if (productListBox.SelectedItem is not Book selected)
             {
                 MessageBox.Show("يرجى تحديد منتج من القائمة أولاً لحذفه.");
                 return;
             }
 
-            string selectedItem = productListBox.SelectedItem.ToString()!;
-            int bookId = int.Parse(selectedItem.Split('|')[0].Trim());
-
-            if (!DatabaseOperation.DeleteBook(bookId, currentSellerId))
-            {
-                MessageBox.Show("فشل في حذف المنتج. تأكد من أنك البائع لهذا المنتج.");
-                return;
-            }
-
+            bool deleted = DatabaseOperation.DeleteBook(selected.BookId, CurrentSellerId);
             LoadBooks();
             ClearFields();
-
-            MessageBox.Show("تم حذف المنتج من قاعدة البيانات!");
+            MessageBox.Show(deleted ? "تم حذف المنتج من قاعدة البيانات!" : "تعذر حذف المنتج.");
         }
 
         private void productListBox_SelectedIndexChanged_1(object sender, EventArgs e)
         {
-            if (productListBox.SelectedItem != null)
-            {
-                string selectedItem = productListBox.SelectedItem.ToString()!;
+            if (productListBox.SelectedItem is not Book book) return;
 
-                string[] parts = selectedItem.Split('|');
-
-                if (parts.Length == 3)
-                {
-                    productTitleTextBox.Text = parts[1].Trim();
-                    productPriceTextBox.Text = parts[2].Trim();
-
-                    // Load the selected book's quantity
-                    string bookIdText = parts[0].Trim();
-
-                    using (SqlConnection conn = new SqlConnection(connectionString))
-                    {
-                        string query = "SELECT Quantity FROM Books WHERE BookId = @BookId";
-
-                        SqlCommand cmd = new SqlCommand(query, conn);
-                        cmd.Parameters.AddWithValue("@BookId", int.Parse(bookIdText));
-
-                        conn.Open();
-
-                        object result = cmd.ExecuteScalar();
-
-                        if (result != null)
-                        {
-                            productQuantityTextBox.Text = result.ToString();
-                        }
-                    }
-                }
-            }
+            productTitleTextBox.Text = book.Title;
+            productPriceTextBox.Text = book.Price.ToString();
+            productQuantityTextBox.Text = book.Quantity.ToString();
         }
     }
 }

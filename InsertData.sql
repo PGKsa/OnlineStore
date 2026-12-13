@@ -1,7 +1,7 @@
 USE BookStoreDB;
 GO
 
-INSERT INTO Users (FullName, Email, PasswordHash, Role)
+INSERT INTO Users (FullName, Email, Password, Role)
 VALUES
   (N'Sara Al-Harbi', N'sara.seller@example.com', N'12345', N'Seller'),
   (N'Omar Al-Ghamdi', N'omar.seller@example.com', N'23456', N'Seller'),

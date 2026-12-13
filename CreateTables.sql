@@ -1,4 +1,4 @@
-﻿IF DB_ID(N'BookStoreDB') IS NULL
+IF DB_ID(N'BookStoreDB') IS NULL
 BEGIN
     CREATE DATABASE BookStoreDB;
 END
@@ -13,7 +13,7 @@ BEGIN
         UserId INT IDENTITY PRIMARY KEY,
         FullName NVARCHAR(100) NOT NULL,
         Email NVARCHAR(100) UNIQUE NOT NULL,
-        PasswordHash NVARCHAR(200) NOT NULL,
+        Password NVARCHAR(200) NOT NULL,
         Role NVARCHAR(10) NOT NULL -- 'Buyer' or 'Seller'
     );
 END
