@@ -1,0 +1,14 @@
+IF DB_ID(N'BookStoreDB') IS NULL
+BEGIN
+    CREATE DATABASE BookStoreDB;
+END
+GO
+
+USE BookStoreDB;
+GO
+
+SELECT * FROM Users;
+SELECT * FROM Books;
+SELECT * FROM CartItems;
+SELECT * FROM Orders;
+SELECT * FROM OrderItems;
