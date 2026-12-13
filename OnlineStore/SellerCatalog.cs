@@ -19,36 +19,23 @@ namespace OnlineStore
         {
             productListBox.Items.Clear();
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            if (Program.CurrentUser == null)
             {
-                string query = "SELECT BookId, Title, Price FROM Books WHERE SellerId = @SellerId";
-
-                SqlCommand cmd = new SqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@SellerId", currentSellerId);
-
-                conn.Open();
-
-                SqlDataReader reader = cmd.ExecuteReader();
-
-                while (reader.Read())
-                {
-                    string bookInfo = $"{reader["BookId"]} | {reader["Title"]} | {reader["Price"]}";
-                    productListBox.Items.Add(bookInfo);
-                }
+                MessageBox.Show("الرجاء تسجيل الدخول كبائع لعرض المنتجات.");
+                return;
             }
+
+            var list = DatabaseOperation.GetBooksBySeller(Program.CurrentUser.AccountId);
+
+            foreach (Book book in list)
+                productListBox.Items.Add($"{book.BookId} | {book.Title} | {book.Price}");
         }
 
         private void ClearFields()
         {
             productTitleTextBox.Clear();
-            productDescriptionTextBox.Clear();
             productPriceTextBox.Clear();
             productQuantityTextBox.Clear();
-        }
-
-        private void SellerCatalog_Load(object sender, EventArgs e)
-        {
-
         }
 
         private void newProductButton_Click_1(object sender, EventArgs e)
@@ -61,33 +48,25 @@ namespace OnlineStore
                 return;
             }
 
-            if (!decimal.TryParse(productPriceTextBox.Text, out decimal price) || price <= 0)
+            string bookTitle = productTitleTextBox.Text;
+            int bookPrice;
+            int bookQuantity;
+            if (string.IsNullOrWhiteSpace(bookTitle) ||
+                !int.TryParse(productPriceTextBox.Text, out bookPrice) ||
+                !int.TryParse(productQuantityTextBox.Text, out bookQuantity))
             {
-                MessageBox.Show("يرجى إدخال سعر صحيح.");
+                MessageBox.Show("يرجى إدخال اسم المنتج والسعر والكمية بشكل صحيح.");
                 return;
             }
 
-            if (!int.TryParse(productQuantityTextBox.Text, out int quantity) || quantity < 0)
-            {
-                MessageBox.Show("يرجى إدخال كمية صحيحة.");
-                return;
-            }
-
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                string query = @"INSERT INTO Books (Title, Price, SellerId, Quantity)
-                                 VALUES (@Title, @Price, @SellerId, @Quantity)";
-
-                SqlCommand cmd = new SqlCommand(query, conn);
-
-                cmd.Parameters.AddWithValue("@Title", productTitleTextBox.Text);
-                cmd.Parameters.AddWithValue("@Price", price);
-                cmd.Parameters.AddWithValue("@SellerId", currentSellerId);
-                cmd.Parameters.AddWithValue("@Quantity", quantity);
-
-                conn.Open();
-                cmd.ExecuteNonQuery();
-            }
+            Book book = new Book(
+                -1, // سيتم تعيينه تلقائيًا بواسطة قاعدة البيانات
+                productTitleTextBox.Text,
+                bookPrice,
+                currentSellerId,
+                bookQuantity);
+           
+            DatabaseOperation.AddBook(book);
 
             LoadBooks();
             ClearFields();
@@ -116,23 +95,7 @@ namespace OnlineStore
             string selectedItem = productListBox.SelectedItem.ToString()!;
             int bookId = int.Parse(selectedItem.Split('|')[0].Trim());
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                string query = @"UPDATE Books
-                                 SET Title = @Title, Price = @Price, Quantity = @Quantity
-                                 WHERE BookId = @BookId AND SellerId = @SellerId";
-
-                SqlCommand cmd = new SqlCommand(query, conn);
-
-                cmd.Parameters.AddWithValue("@Title", productTitleTextBox.Text);
-                cmd.Parameters.AddWithValue("@Price", price);
-                cmd.Parameters.AddWithValue("@Quantity", quantity);
-                cmd.Parameters.AddWithValue("@BookId", bookId);
-                cmd.Parameters.AddWithValue("@SellerId", currentSellerId);
-
-                conn.Open();
-                cmd.ExecuteNonQuery();
-            }
+            DatabaseOperation.UpdateBook(new Book(bookId, productTitleTextBox.Text, price, currentSellerId, quantity));
 
             LoadBooks();
             ClearFields();
@@ -151,38 +114,10 @@ namespace OnlineStore
             string selectedItem = productListBox.SelectedItem.ToString()!;
             int bookId = int.Parse(selectedItem.Split('|')[0].Trim());
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            if (!DatabaseOperation.DeleteBook(bookId, currentSellerId))
             {
-                conn.Open();
-
-                using SqlTransaction transaction = conn.BeginTransaction();
-
-                try
-                {
-                    string cartQuery = "DELETE FROM CartItems WHERE BookId = @BookId";
-
-                    using (SqlCommand cmd = new SqlCommand(cartQuery, conn, transaction))
-                    {
-                        cmd.Parameters.AddWithValue("@BookId", bookId);
-                        cmd.ExecuteNonQuery();
-                    }
-
-                    string bookQuery = "DELETE FROM Books WHERE BookId = @BookId AND SellerId = @SellerId";
-
-                    using (SqlCommand cmd = new SqlCommand(bookQuery, conn, transaction))
-                    {
-                        cmd.Parameters.AddWithValue("@BookId", bookId);
-                        cmd.Parameters.AddWithValue("@SellerId", currentSellerId);
-                        cmd.ExecuteNonQuery();
-                    }
-
-                    transaction.Commit();
-                }
-                catch
-                {
-                    transaction.Rollback();
-                    throw;
-                }
+                MessageBox.Show("فشل في حذف المنتج. تأكد من أنك البائع لهذا المنتج.");
+                return;
             }
 
             LoadBooks();

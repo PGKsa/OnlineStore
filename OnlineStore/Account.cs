@@ -6,17 +6,17 @@ namespace OnlineStore
 {
     public class Account
     {
-        private int AccountId { get; }
-        private string AccountName { get; }
-        private string AccountEmail { get; }
-        private List<Product> ProductList { get; set; }
+        public int AccountId { get; }
+        public string AccountName { get; }
+        public string AccountEmail { get; }
+        public List<Book> BookList { get; set; }
 
         public Account(int accountId, string accountName, string accountEmail)
         {
             AccountId = accountId;
             AccountName = accountName;
             AccountEmail = accountEmail;
-            ProductList = new List<Product>();
+            BookList = new List<Book>();
         }
     }
 }

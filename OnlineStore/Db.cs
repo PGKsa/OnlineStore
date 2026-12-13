@@ -21,15 +21,15 @@ namespace OnlineStore
         public static int RegisterUser(string fullName, string email, string password, string role)
         {
             const string sql = @"
-                INSERT INTO Users (FullName, Email, Password, Role)
-                VALUES (@FullName, @Email, @Password, @Role);
-                SELECT CAST(SCOPE_IDENTITY() AS INT);";
+        INSERT INTO Users (FullName, Email, PasswordHash, Role)
+        VALUES (@FullName, @Email, @PasswordHash, @Role);
+        SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
             using SqlConnection conn = Db.GetConnection();
             using SqlCommand cmd = new SqlCommand(sql, conn);
             cmd.Parameters.AddWithValue("@FullName", fullName);
             cmd.Parameters.AddWithValue("@Email", email);
-            cmd.Parameters.AddWithValue("@Password", password);
+            cmd.Parameters.AddWithValue("@PasswordHash", password);
             cmd.Parameters.AddWithValue("@Role", role);
 
             conn.Open();
@@ -39,14 +39,14 @@ namespace OnlineStore
         public static (int UserId, string FullName, string Role)? LoginUser(string email, string password)
         {
             const string sql = @"
-                SELECT UserId, FullName, Role
-                FROM Users
-                WHERE Email = @Email AND Password = @Password;";
+        SELECT UserId, FullName, Role
+        FROM Users
+        WHERE Email = @Email AND PasswordHash = @PasswordHash;";
 
             using SqlConnection conn = Db.GetConnection();
             using SqlCommand cmd = new SqlCommand(sql, conn);
             cmd.Parameters.AddWithValue("@Email", email);
-            cmd.Parameters.AddWithValue("@Password", password);
+            cmd.Parameters.AddWithValue("@PasswordHash", password);
 
             conn.Open();
             using SqlDataReader reader = cmd.ExecuteReader();
@@ -62,7 +62,7 @@ namespace OnlineStore
         }
 
         // --- Books ---
-        
+
 
         public static List<Book> GetAllBooks()
         {
@@ -76,14 +76,13 @@ namespace OnlineStore
             using SqlDataReader reader = cmd.ExecuteReader();
             while (reader.Read())
             {
-                books.Add(new Book
-                {
-                    BookId = reader.GetInt32(0),
-                    Title = reader.GetString(1),
-                    Price = reader.GetDecimal(2),
-                    Quantity = reader.GetInt32(3),
-                    SellerId = reader.GetInt32(4)
-                });
+                books.Add(new Book(
+                    reader.GetInt32(0),
+                    reader.GetString(1),
+                    reader.GetDecimal(2),
+                    reader.GetInt32(3),
+                    reader.GetInt32(4)
+                    ));
             }
             return books;
         }
@@ -99,16 +98,44 @@ namespace OnlineStore
             using SqlDataReader reader = cmd.ExecuteReader();
             if (reader.Read())
             {
-                return new Book
-                {
-                    BookId = reader.GetInt32(0),
-                    Title = reader.GetString(1),
-                    Price = reader.GetDecimal(2),
-                    Quantity = reader.GetInt32(3),
-                    SellerId = reader.GetInt32(4)
-                };
+                return new Book(
+                    reader.GetInt32(0),
+                    reader.GetString(1),
+                    reader.GetDecimal(2),
+                    reader.GetInt32(3),
+                    reader.GetInt32(4)
+                    );
             }
             return null;
+        }
+
+        public static List<Book> GetBooksBySeller(int sellerId)
+        {
+            const string sql = @"
+        SELECT BookId, Title, Price, Quantity, SellerId
+        FROM Books
+        WHERE SellerId = @SellerId;";
+
+            List<Book> books = new List<Book>();
+
+            using SqlConnection conn = Db.GetConnection();
+            using SqlCommand cmd = new SqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@SellerId", sellerId);
+
+            conn.Open();
+            using SqlDataReader reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                books.Add(new Book(
+                    reader.GetInt32(0),
+                    reader.GetString(1),
+                    reader.GetDecimal(2),
+                    reader.GetInt32(3),
+                    reader.GetInt32(4)
+                    ));
+            }
+
+            return books;
         }
 
         public static int AddBook(Book book)
@@ -182,7 +209,7 @@ namespace OnlineStore
                 throw;
             }
         }
-        
+
         // --- CartItems ---
 
         public static void AddToCart(int buyerId, int bookId, int quantity)
@@ -231,14 +258,14 @@ namespace OnlineStore
             using SqlDataReader reader = cmd.ExecuteReader();
             while (reader.Read())
             {
-                var book = new Book
-                {
-                    BookId = reader.GetInt32(2),
-                    Title = reader.GetString(3),
-                    Price = reader.GetDecimal(4),
-                    Quantity = reader.GetInt32(5),
-                    SellerId = reader.GetInt32(6)
-                };
+                var book = new Book(
+                    reader.GetInt32(2),
+                    reader.GetString(3),
+                    reader.GetDecimal(4),
+                    reader.GetInt32(5),
+                    reader.GetInt32(6)
+                );
+
                 items.Add((reader.GetInt32(0), book, reader.GetInt32(1)));
             }
             return items;
